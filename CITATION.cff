@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "The Riesz maximum principle through dimension fifteen and weighted null forms"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/GhoulRabbit/weighted-riesz-maximum-principle"
+url: "https://ghoulrabbit.github.io/weighted-riesz-maximum-principle/"
+preferred-citation:
+  type: report
+  title: "The Riesz maximum principle through dimension fifteen and weighted null forms"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/weighted-riesz-maximum-principle/tree/v1.0"

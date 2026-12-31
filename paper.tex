@@ -1,0 +1,1353 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={The Riesz maximum principle through dimension fifteen and weighted null forms},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\av}{\mathop{\rlap{\kern.21em\raise.04ex\hbox{\scriptsize$-$}}\int}\nolimits}
+\newcommand{\sph}[1]{\mathbb S^{#1-1}}
+\newcommand{\od}{\omega_d}
+\newcommand{\ok}{\omega_k}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Plane}{\mathcal P}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\PV}{\operatorname{pv}}
+\newcommand{\an}{\mathfrak a}
+\hyphenation{OpenAI}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries The Riesz maximum principle through dimension fifteen\\
+and weighted null forms\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+We prove the Eiderman--Nazarov maximum principle at every remaining
+integer order in dimensions twelve through fifteen, and at order six
+in dimension sixteen. Together with earlier work this settles all
+integer orders through dimension fifteen. For the seventeen new pairs the density and maximum estimates
+hold with a uniform constant on a right neighborhood of the integer.
+In the open right neighborhoods we also exclude nonzero reflectionless
+measures of the corresponding growth, answering a question of Jaye
+and Nazarov in that range. We correct the low-frequency sign of a
+weighted quadratic form by triangle kernels with zero sum over the
+vertices. Their radial integral vanishes at every fixed angle, which
+removes a boundary term in the flat limit. The multiplier estimates
+use exact polynomial arithmetic and certified interval bounds.
+
+\section{The maximum principle}
+
+For $0<s<d$ write
+\[
+ K_s(v)=v|v|^{-1-s},\qquad R^s\mu(x)=\int K_s(x-y)\,d\mu(y).
+\]
+Eiderman and Nazarov \cite[Conjecture 1.1]{EN} asked for a bound
+on the maximum of this field by its maximum on the support, for
+nonnegative continuous densities of compact support. The integer
+case requires particular care. Uniform measures on planes have
+zero field on the plane under symmetric truncation. They can
+therefore survive the first compactness argument for a sequence
+of putative counterexamples.
+
+The paper \cite[Theorems 1 and 2]{I} in the collection curated
+by Ivanisvili proves the desired bound for every integer order in
+dimensions up to eleven, and for further orders in higher dimensions.
+Its Section 1 and the corresponding problem sheet \cite{Q} identify
+$(d,s)=(12,6)$ as the first missing integer case. The obstruction
+there is numerical. The sign criterion in that proof would require
+\[
+ 2\Psi(3)-\Psi(13/2)-\Psi(3/2)\le0,\qquad
+ \Psi=(\log\Gamma)' .
+\]
+The left side is slightly larger than $0.016$. The sign is
+reversed at the lowest frequencies of the radial mode. In dimension
+thirteen the analogous deficit at order six is $7/60$.
+
+\begin{theorem}\label{t:main}
+Let $(d,n)$ range over
+\begin{equation}\label{eq:mainrange}
+ (12,6),\quad 13\le d\le15,\ 5\le n\le d-5,\quad (16,6),
+\end{equation}
+with both indices integral.
+There are $\epsilon_*>0$ and $C<\infty$ such that for every
+$n\le s<n+\epsilon_*$ and every measure $\mu=\rho\,dx$ with
+$0\le\rho\in C_c(\mathbb R^d)$,
+\[
+ \sup_{x\in\mathbb R^d,\,r>0} r^{-s}\mu(B(x,r))
+ +\sup_{x\in\mathbb R^d}|R^s\mu(x)|
+ \le C\sup_{x\in\supp\mu}|R^s\mu(x)|.
+\]
+\end{theorem}
+
+In particular the inequality for the maximum now holds for all
+integers $1\le s<d\le15$, by \cite{I,Q}. For the second problem,
+Theorem~\ref{t:reflection} below answers Question~1.2(a) of
+Jaye and Nazarov \cite{JN} for $n<s<n+\epsilon_*$ in the seventeen
+cases of Theorem~\ref{t:main}. The length of these intervals is
+qualitative.
+
+The starting point for our correction is the use of null forms
+in the unweighted square function problem \cite{N}. By definition
+these kernels sum to zero at the three vertices of each triangle.
+Their integral against three copies of a measure is zero.
+For the maximum principle the energy has a weight which changes
+from one scale to another. Even at a fixed pure power the first
+spherical harmonic develops a pole as the power tends to zero.
+Moreover, at the limiting plane a cutoff which removes just the
+large scales can leave a nonzero boundary term. We choose a family
+for which a radial integral vanishes identically at each angle.
+This identity keeps the correction of the first harmonic quadratic
+at low frequency and cancels the first moment in the boundary term.
+
+\subsection{Two reductions in dimension}\label{s:descent}
+
+We will use estimates for a pair $(d+1,n)$ or $(d+1,n+1)$
+to deduce those for $(d,n)$. Both reductions also apply to
+the assertion about reflectionless measures in
+Theorem~\ref{t:reflection}.
+
+For the first reduction embed $\mathbb R^d$ as a hyperplane in
+$\mathbb R^{d+1}$. Convolve the embedded measure with a smooth
+nonnegative approximate identity supported in the ball of radius
+$\delta$. For $s<d$ the embedded field is continuous, since the
+contribution within distance $r$ is $O_\rho(r^{d-s})$ uniformly.
+The field of the convolution is the convolution of this field.
+Its supremum on the new support is bounded by the supremum within
+distance $2\delta$ of the original support, which tends to the
+original support supremum. Pass to the limit, using open balls for
+the growth bound and then slightly larger radii for closed balls.
+For reflectionless measures the weak identity is preserved by the
+embedding, by restriction of test functions to the hyperplane.
+
+For the second reduction let $1<s<d$ and use
+$d\mu_L(x,t)=d\mu(x)\chi(t/L)\,dt$ with smooth $0\le\chi\le1$
+of compact support and $\chi=1$ near zero. Integration in the last
+coordinate, with $\chi$ first held constant at its value at the
+observation point, gives
+\[
+ R^{s+1}\mu_L(x,t)= c_s\chi(t/L)(R^s\mu(x),0)+O_\mu(L^{-1}),
+ \qquad c_s=\int_{\mathbb R}(1+h^2)^{-(s+2)/2}\,dh .
+\]
+Indeed the error is bounded by $C_s L^{-1}\int |x-y|^{1-s}d\mu(y)$,
+uniformly bounded by $C_{s,\mu}L^{-1}$ for the continuous compactly
+supported densities here. Apply the bound for order $s+1$ and let
+$L$ tend to infinity. Balls centered at height zero of radius $2r$
+contain the cylinders $B(x,r)\times[-r,r]$.
+The factors in the resulting estimates are bounded uniformly
+for the exponents in question.
+
+For the reflectionless assertion use $\nu=\mu\otimes dt$,
+which has growth of order $s+1$ up to a constant. For a compactly
+supported Lipschitz test $\phi$ of zero $\nu$-mean put
+$f(x)=\int\phi(x,t)\,dt$. To evaluate the weak pairing, first
+restrict the other variable $(y,h)$ to $|y|\le R$ with $R$ large,
+leaving $h$ unrestricted. This convention gives the same limit
+as the pairing in Section~\ref{s:reflection}: the part omitted
+at infinity tends to zero by cancellation of the test, the gradient
+bound on the kernel and the growth condition. In this cylinder
+omit pairs with $|x-y|\le\delta$. Their contribution vanishes
+as $\delta\downarrow0$ by antisymmetry, since both horizontal
+variables then lie inside the cylinder whenever the test is
+nonzero. Near the full diagonal the Lipschitz difference leaves
+the locally integrable kernel $|(x,t)-(y,h)|^{-s}$, and the remote
+vertical tail is integrable as well. We can now integrate in $h$:
+the vertical component vanishes and the horizontal kernel becomes
+$c_s K_s(x-y)$. The remaining pairing is the corresponding one
+for $f$ and $\mu$ times $c_s$, hence zero in the limit.
+Rescaling the mass if necessary, the assertion in dimension
+$d+1$ forces $\nu=0$.
+
+Thus it suffices to prove the two theorems directly for
+\begin{equation}\label{eq:direct}
+ (d,n)=(16,6),\ (15,7),\ (15,8),\ (15,9),\ (15,10).
+\end{equation}
+Indeed $(16,6)$ gives both $(15,5)$ and $(15,6)$. From the
+consecutive orders $5,\ldots,10$ in dimension fifteen, restriction
+alone gives all the indicated lower-dimensional pairs.
+
+\subsection{The weighted forms}
+
+We give the precise input to the argument of \cite{I}.
+For a signed measure $\lambda$ of bounded density supported on
+a compact subset of $\mathbb R^d\setminus\{0\}$ assume
+$\int K_s\,d\lambda=0$. For a real orthonormal spherical harmonic
+basis $Y_{k\iota}$ with surface area measure define
+\begin{equation}\label{eq:modes}
+ \widehat M_{k\iota}(\tau)
+   =\int |v|^{-s-a-i\tau}Y_{k\iota}(v/|v|)\,d\lambda(v).
+\end{equation}
+The quadratic form $\mathcal Q_a$ of \cite[Lemma 3.3]{I}
+is given by
+\[
+ \mathcal Q_a(\lambda)=\frac1{2\pi}\sum_{k,\iota}\int_{\mathbb R}
+             t_k\,|\widehat M_{k\iota}(\tau)|^2\,d\tau .
+\]
+With $x=k/2$ and $T=\tau/2$, the multiplier is
+\begin{equation}\label{eq:t}
+\begin{aligned}
+ t_k&=2T\operatorname{Im}\mathcal C_k,\\
+ \mathcal C_k&=
+ \frac{\pi^{d/2}\Gamma((d+1-s)/2-a)}
+      {2\Gamma((s+1)/2+a)}
+ \frac{\Gamma(x+(s+a)/2+iT)\Gamma(x+(a-1)/2-iT)}
+      {\Gamma(x+(d-s-a)/2-iT)\Gamma(x+(d+1-a)/2+iT)} .
+\end{aligned}
+\end{equation}
+The identity in that lemma is independent of the subsequent sign
+assertion. The prefactor follows by transforming
+$|v|^{1-s-2a}/(s-1+2a)$ with the homogeneous harmonic transform
+formula \cite[Chapter III, Theorem 5]{S}.
+
+\begin{proposition}\label{p:sign}
+Take a direct pair from \eqref{eq:direct} and fix $0<a_1<1$.
+In order of increasing $n$ let
+\[
+ (r_6,r_7,r_8,r_9,r_{10})=(0.310,0.250,0.250,0.180,0.120).
+\]
+Let $0\le\eta\le1$ be smooth, equal to one on
+$[-0.0002,r_n]$ and zero outside $[-0.0003,r_n+0.0005]$.
+For some $0<\ell_0<\min(1-a_1,0.0001)$ the following holds
+whenever $|s-n|\le\ell_0$ and $-\ell_0\le a\le a_1$.
+The form
+\[
+ \mathcal Q_a^+(\lambda)=\mathcal Q_a(\lambda)+
+       \eta(a)\iint N_{s+a}(v,u)\,d\lambda(v)\,d\lambda(u)
+\]
+with the kernel of Section~\ref{s:null} is nonnegative. We take
+the second term to be zero where $\eta$ vanishes. For each
+fixed $k$ its multiplier is bounded below for $\tau\ne0$ by
+$c_k\min(\tau^2,|\tau|^{-12})$ with $c_k>0$ independent of
+$(s,a)$. In degree one the lower bound can be taken to be
+$c\tau^2/(a^2+\tau^2)$ for $0<|\tau|\le1$ and small $|a|$.
+\end{proposition}
+
+
+\section{A family of triangle kernels}\label{s:null}
+
+Put $\sigma=s+a$, $e=(\sigma-10)/6$ and
+$u_0=e-(n-10)/6$. We only use the correction for
+$|u_0-0.026|\le0.0261$. Let $X=|v|$, $Y=|u|$, $Z=|v-u|$,
+$\Delta=|v\wedge u|$, $l=\min(X,Y,Z)$ and $M=\max(X,Y,Z)$.
+For $p+q+r=9$ with positive integer indices set
+\[
+ A_{pqr}=\operatorname{Sym}_{X,Y}
+ \frac{\Delta^8}{X^{18+4e-2p}Y^{18+4e-2q}Z^{18+4e-2r}} .
+\]
+Here $\operatorname{Sym}$ means the average over the two orders.
+We use the following list of differences, writing $126$ for $A_{126}$:
+\[
+ \begin{gathered}
+ 162-126,\quad 261-126,\quad153-135,\quad351-135,\\
+ 441-144,\quad252-225,\quad243-234,\quad342-234.
+ \end{gathered}
+\]
+Define $A=e+2$, $B=e+3$, $C=2e+3$, $D=2e+5$, $E=2e+7$,
+$F=4e^2+20e+27$, $G=4e^3+28e^2+61e+36$, and $H=2ACF$.
+Let $N_\sigma$ be the sum of these eight differences with
+coefficient vector $H^{-1}Wv_n$, where
+\begin{equation}\label{eq:weights}
+ W=\begin{pmatrix}
+ -4ABF & -2BCE & -2BCDE\\
+ 2AEF & 2BCE & 2BCDE\\
+ 8AF & -2CG & 12BCD\\
+ -2AEF & 2BC^2E & -2CE(4e+9)\\
+ 0 & -4ABCE & -2AC^2E\\
+ H&0&0\\0&H&0\\0&0&H
+ \end{pmatrix},
+\end{equation}
+\[
+ \begin{pmatrix}
+ v_6^\top\\v_7^\top\\v_8^\top\\v_9^\top\\v_{10}^\top
+ \end{pmatrix}=\frac1{1000}
+ \begin{pmatrix}
+ -2205&18011&-9277\\
+ -4068&36245&-18257\\
+ -13087&61735&-21467\\
+ -20151&98383&-34191\\
+ -25183&124701&-42500
+ \end{pmatrix}.
+\]
+The columns impose an identity at zero frequency. We chose the
+five vectors by searching for a positive margin in the required
+sign inequalities. Only the displayed rational vectors enter
+the verification below.
+
+\begin{lemma}\label{l:geom}
+The kernel $N_\sigma$ is symmetric in $u,v$, homogeneous of degree
+$-2\sigma$, and the sum of its values at the three vertices of a
+triangle vanishes. With $R=l/M$ it satisfies
+\[
+ M^{2\sigma}|N_\sigma|+
+ |\partial_\sigma(M^{2\sigma}N_\sigma)|
+ \le C R^{0.6-\sigma}.
+\]
+Applying either $|v|\nabla_v$ or $|u|\nabla_u$ to $N_\sigma$
+costs at most a further factor $C M/Z$ in this bound.
+\end{lemma}
+\begin{proof}
+The three choices of vertex, followed by the two orders, give all
+permutations of the sides. The area is invariant. In each difference
+the terms therefore cancel. Scale to $M=1$ for the bounds. Two sides
+are at least $1/2$, and $\Delta\le l$. A summand is at most
+$C l^{2+2e-\sigma}$, leaving room for $1+|\log l|$ on differentiating
+in the parameter. For the spatial derivatives the sides cost at
+most $C(1+M/Z)$, and differentiating $\Delta^8$ costs one power
+of $\Delta$ and introduces at most $CXY$. When $Z$ is the short
+side use $XY\le1$. Otherwise $XY\le l$.
+\end{proof}
+
+\subsection{The radial and angular transforms}
+
+For $T=\tau/2$ write $y=T^2$ and $x=k/2$. Denote the multiplier
+of $N_\sigma$ in the coordinates \eqref{eq:modes} by $m_k(T,e)$.
+Thus it is the eigenvalue on degree $k$ of the spherical convolution
+whose kernel at $\omega,\omega'$ is
+\begin{equation}\label{eq:row}
+ \int_0^\infty \rho^{\sigma+2iT} N_\sigma(\omega,\rho\omega')
+       \,\frac{d\rho}{\rho}.
+\end{equation}
+The bounds of Lemma~\ref{l:geom} give absolute integrability
+after angular integration. The symmetry in the lengths makes
+\eqref{eq:row} real.
+
+Write $\lambda_*=d/2+3$ and define
+\[
+ B_p(x,T)=\prod_{j=1}^{p-1}
+      (x+j+e+iT)(x+\lambda_*-j-e-iT),\qquad
+ c_r=\prod_{j=1}^{r-1}(\lambda_*-8-2e+j)(8+2e-j).
+\]
+Let $P(x,u_0,y)$ be obtained from $H N_\sigma$ by replacing each
+$A_{pqr}$ by
+\[
+ c_r\operatorname{Re}\bigl(B_p(x,T)B_q(x,-T)\bigr)
+\]
+and dividing the resulting polynomial by $y$. This division is
+exact. Indeed at $T=0$ the factors of $B_p(x,0)$ are
+$t+(j+e)(\lambda_*-j-e)$ with $t=x(x+\lambda_*)$.
+Substitution of each column of \eqref{eq:weights} gives zero
+in every degree of $t$. The certificate in Section~\ref{s:check}
+includes the resulting identity for the chosen combinations.
+
+Let $b_{kj}$ be the coefficients expressing the normalized
+Gegenbauer polynomial $P_k^{d/2-1}$ in the polynomials
+$P_{k-2j}^{\lambda_*}$, where $P_k^\lambda(1)=1$. They are obtained by
+iterating
+\begin{equation}\label{eq:geb}
+ P_k^\lambda=(1+t)P_k^{\lambda+1}-tP_{k-2}^{\lambda+1},
+ \qquad t=\frac{k(k-1)}{2(2\lambda+1)(k+\lambda)}
+\end{equation}
+for $\lambda=d/2-1,d/2,d/2+1,d/2+2$, omitting the second term
+when $k<2$. This follows by comparing the coefficients of the
+Gegenbauer generating functions before normalization.
+
+\begin{lemma}\label{l:transfer}
+Put $J=\min(4,\lfloor k/2\rfloor)$ and
+\[
+ F_k(u_0,y)=\sum_{j=0}^J b_{kj}P(x-j,u_0,y)
+ \prod_{i=1}^j ((x+\lambda_*-e-i)^2+y)
+ \prod_{i=j+1}^J ((x+1+e-i)^2+y).
+\]
+Then
+\begin{equation}\label{eq:nullmult}
+ \frac{m_k(T,e)}{\pi^{d/2}}=
+ \frac{c_d\,\Gamma(d/2-4-2e)}{H\,\Gamma(8+2e)}
+ \left|\frac{\Gamma(x+1+e+iT)}{\Gamma(x+\lambda_*-e+iT)}\right|^2
+ \frac{y F_k(u_0,y)}{\prod_{i=1}^J((x+1+e-i)^2+y)} .
+\end{equation}
+Here $c_d=\prod_{j=0}^3((d-1)/2+j)$. In particular
+\begin{equation}\label{eq:angularzero}
+ \int_0^\infty \rho^\sigma N_\sigma(\omega,\rho\omega')
+       \,\frac{d\rho}{\rho}=0
+ \qquad (0<\angle(\omega,\omega')<\pi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiplication by $X^\sigma Y^\sigma$ turns a summand before
+symmetrization into
+\[
+ (1-(\omega\cdot\omega')^2)^4
+ X^{2p+2e}Y^{2q+2e}Z^{-18-4e+2r}.
+\]
+The first factor changes the Funk--Hecke weight from dimension
+$d$ to dimension $d'=d+8$. The ratio of the areas of $S^{d-2}$
+and $S^{d'-2}$ is $c_d/\pi^4$. We use \eqref{eq:geb} to
+change the test polynomial as well.
+
+For a degree $m=2w=k-2j$ harmonic polynomial $H_m$ in dimension
+$d'$, put $\alpha=2q+2e+2iT$, $\mu=9+2e-r$,
+$U=(d'+m-\alpha)/2$. The remaining integral before symmetrization
+is
+\[
+ \int_{\mathbb R^{d'}} H_m(v)|v|^{-2U}|v-\omega|^{-2\mu}\,dv .
+\]
+It converges absolutely since $p+e,q+e>0$ and $0<2\mu<d'$.
+Use Laplace parameters $a,b$ for the two powers, and change to
+$h=a+b$, $t=b/h$. Completing the square and applying the harmonic
+mean value property gives the Gaussian integral
+\[
+ \pi^{d'/2}h^{-d'/2}t^m e^{-ht(1-t)}H_m(\omega).
+\]
+With $V=U+\mu-d'/2=w+p+e-iT$, the $h$ integral produces
+$\Gamma(V)$ and the $t$ integral gives
+$\mathrm B(\mu+m-V,U-V)$. After division by
+$\Gamma(U)\Gamma(\mu)$ the multiplier is therefore
+\[
+ \pi^{d'/2}\frac{\Gamma(d'/2-9-2e+r)}{\Gamma(9+2e-r)}
+ \frac{\Gamma(w+q+e+iT)\Gamma(w+p+e-iT)}
+      {\Gamma(w+d'/2-q-e-iT)\Gamma(w+d'/2-p-e+iT)} .
+\]
+Taking the real part symmetrizes the two indices. In the quotient
+containing $q$, reducing $q$ to $1$ contributes $B_q(w,T)$,
+since the gamma factors have opposite imaginary parts.
+Reducing $p$ gives $B_p(w,-T)$ and reducing $r$ gives $c_r$.
+The remaining gamma ratio is a squared modulus. Shifting
+$w=x-j$ to $x$ gives the two products in $F_k$.
+This gives \eqref{eq:nullmult}. At $T=0$
+all eigenvalues vanish. Density of polynomials and continuity of
+the radial integral away from the two collinear configurations
+give \eqref{eq:angularzero}.
+\end{proof}
+
+
+\section{The sign of the corrected form}\label{s:check}
+
+\subsection{Bounds away from the exceptional frequencies}
+
+Write $\gamma(w)=\operatorname{Im}\log\Gamma(w+iT)$ and
+$\alpha(w)=\arg(w+iT)\in(0,\pi)$, $T>0$.
+We take the continuous branch from $T=0$ at positive $w$ and
+extend by $\gamma(w)=\gamma(w+1)-\alpha(w)$ to $-1<w\le0$.
+The phase of $\mathcal C_k$ in \eqref{eq:t} is
+\[
+ \Theta_k(a,s)=\gamma(x+(s+a)/2)+\gamma(x+(d-s-a)/2)
+       -\gamma(x+(a-1)/2)-\gamma(x+(d+1-a)/2).
+\]
+For $a\in[0,1]$ it decreases with $a$ and stays strictly positive,
+by \cite[Lemma 3.1, Step 1]{I}. Indeed,
+$\gamma'(w)=\sum_{j\ge0}T/((w+j)^2+T^2)$ decreases under a
+change $w\mapsto w'>|w|$, and at $a=1$ strict concavity gives
+positivity. The same argument allows a small negative $a$.
+
+Take first $s=n$ and $a=0$. Write $z=(k-1)/2$,
+$p=(n+1)/2$, $q=(d+1-n)/2$. Then
+\[
+ \Theta_k(0,n)=\gamma(z+p)+\gamma(z+q)-\gamma(z)-\gamma(z+p+q).
+\]
+This increases separately in $p,q$ by concavity at positive
+arguments. In every direct pair the smaller increment is at most
+four and the larger is at most six. By the gamma recurrence,
+\[
+ \Theta_k(0,n)\le
+ \sum_{j=0}^3 [\alpha(z+j)-\alpha(z+j+6)] .
+\]
+The last sum is at most $24/T$, hence less than $\pi$ for $T\ge8$.
+For $k\ge2$ the maximum of $\alpha(c)-\alpha(c+6)$,
+$c=z+j>0$, is $\arcsin(6/(2c+6))$. Thus the sum is at most
+$\sum_{j=0}^3\arcsin(6/(7+2j))<2.83$. In both regions the old
+multiplier is positive for all $0\le a\le1$ and $T>0$.
+For $k\ge2$ the limit of $\Theta_k(a,n)/T$ at zero is strictly
+positive by strict concavity of $\Psi$ on the positive real axis.
+This conclusion holds for $k=1$ when $a>0$.
+
+We next isolate where the correction could be negative.
+For a polynomial $U(x,u_0,y)$ define $\mathcal L U$ by applying
+the following operation to each coefficient in $x,y$:
+\[
+ \sum_{j\ge0}c_j(u_0-0.026)^j\ \longmapsto\
+ c_0-\sum_{j\ge1}|c_j|(0.0261)^j .
+\]
+For $x,y\ge0$ this is a lower bound if $|u_0-0.026|\le0.0261$.
+
+\begin{lemma}\label{l:polys}
+In this range of $u_0$, $F_k(u_0,y)$ is positive for $k\ge40$
+or $y\ge64$. For $0\le y\le64$ the following lists contain all
+degrees still requiring a comparison:
+\[
+ \begin{array}{c|l}
+ n& k\\ \hline
+ 6&0,\ldots,13\\
+ 7&0,\ldots,7\\
+ 8,9&0,\ldots,6\\
+ 10&0,\ldots,5 .
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+These are polynomial calculations over the rationals. For $k\ge8$
+substitute $k=2x$, $J=4$ in $F_k$. The denominators from
+\eqref{eq:geb} divide the numerator exactly, giving a polynomial
+of degrees $(16,22,8)$ in $(x,u_0,y)$. Translate $x$ to $x+20$
+and apply $\mathcal L$. All $81$ nonzero coefficients are positive,
+including the constant. This gives the assertion for $k\ge40$.
+For $k<40$ substitute $x=k/2$ first and apply $\mathcal L$
+to get $f_k(y)$. The coefficients of $f_k(64+y)$ are positive.
+Finally for the omitted degrees the coefficients of
+$(1+y)^{\deg f_k}f_k(64y/(1+y))$ are positive.
+The exact operations are included in the certificate below.
+\end{proof}
+
+\subsection{The bounded frequency comparison}
+
+To include the two limits $T=0$ and $(k,a,T)=(1,0,0)$ in a
+single calculation, define
+\[
+ \begin{gathered}
+ z=(k+a-1)/2,\qquad D=z+1,\\
+ A=(k+n+a)/2,\quad B=(k+d-n-a)/2,\quad C=(k+d+1-a)/2 .
+ \end{gathered}
+\]
+Here the letters $A,B,C,D$ are local to this calculation.
+Put $g(w,T)=\gamma(w)/T$, with $g(w,0)=\Psi(w)$, and set
+\[
+ S=g(A,T)+g(B,T)-g(C,T)-g(D,T),\qquad
+ U=\cos(TS)+zS\,\mathrm{sinc}(TS),
+\]
+where $\mathrm{sinc}(v)=\sin(v)/v$ with value one at zero. Write
+$G(w,T)=|\Gamma(w+iT)|$ and
+\[
+ L=\frac{\Gamma((d+1-n)/2-a)}{\Gamma((n+1)/2+a)}
+ \frac{G(A,T)G(D,T)}{G(B,T)G(C,T)} .
+\]
+Since $\Theta_k(a,n)=\alpha(z)+TS$, at $s=n$ we have
+\begin{equation}\label{eq:scaled}
+ \frac{(z^2+y)t_k}{\pi^{d/2} yL}=U,\qquad
+ \frac{(z^2+y)(t_k+m_k)}{\pi^{d/2}yL}=
+       U+(z^2+y)V F_k(a/6,y),
+\end{equation}
+where $e=(n-10+a)/6$ and, by \eqref{eq:nullmult},
+\[
+ V=
+ \frac{c_d\,\Gamma(d/2-4-2e)}{HL\,\Gamma(8+2e)}
+ \frac{G(x+1+e,T)^2}{G(x+\lambda_*-e,T)^2}
+ \prod_{i=1}^J((x+1+e-i)^2+y)^{-1}.
+\]
+The right sides in \eqref{eq:scaled} are continuous at $T=0$.
+
+\begin{lemma}\label{l:bounded}
+For $0\le T\le8$ the following inequalities hold:
+\begin{enumerate}
+\item $U>0$ at $k=0$, $a=r_n$, and at $k=1$, $a=0$.
+\item $U+(z^2+y)VF_k(a/6,y)>0$ for
+$0\le a\le r_n+0.001$ and all degrees in Lemma~\ref{l:polys}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give a finite interval proof. The files \texttt{verify.py}
+and \texttt{polynomials.py} implement this proof and the preceding
+rational computations. Endpoints in the subdivision are rational.
+The elementary and gamma function bounds use Arb ball arithmetic
+at $95$ bits \cite{Arb}. Here are the enclosure rules.
+
+For positive $w$, $g(w,T)$ is increasing in each argument. Its
+derivative in $w$ is positive by the series for $\gamma'$.
+As a function of $T$ it is the average on $[0,T]$ of
+$\operatorname{Re}\Psi(w+it)$, which increases since
+\[
+ 0\le\operatorname{Re}\Psi(w+it)-\Psi(w)
+ =\sum_{j\ge0}\frac{t^2}{(w+j)((w+j)^2+t^2)}
+ \le \frac1w+\frac12\log(1+64/w^2)
+ \quad(0\le t\le8).
+\]
+The upper bound follows by comparison with the integral.
+Thus the two opposite corners enclose each term of $S$,
+using the analytic log gamma on the right half-plane.
+
+For $V$ evaluate the gamma factors at the midpoint of the
+enclosure for $a$. For fixed $w$ the function $\log G(w,T)$
+is decreasing in $T$, since its derivative is $-\gamma'(w)$.
+Use its values at the two endpoints. Enlarge the sum of logarithms
+of the gamma factors by $24$ times the radius of the enclosure for
+$a$ in both directions. Indeed, on $1/3\le w\le32$,
+$0\le T\le8$ one has $|\operatorname{Re}\Psi(w+iT)|<4$:
+the lower bound follows from $\Psi(1/3)\ge\Psi(1)-3>-4$.
+For $w\ge1$ use $\log\sqrt{w^2+64}+1/w$ on $[1,4]$ and $[4,32]$.
+Below one, shift once by the recurrence of $\Psi$ for the upper
+bound. For $0\le a\le r_n+0.001$ all gamma arguments used in $V$ have real parts in this range. The
+sum of the absolute slopes counted with multiplicity is
+$4/2+4/6+2+4/6<6$. The polynomial and the remaining elementary
+operations use the entire intervals, with Horner evaluation first
+in $u_0$ and then in $y$.
+
+Start with the two specified rectangles, the first with zero
+width in $a$. Accept a rectangle if the computed lower bound
+is positive. In the second test, for $k>0$ a strictly positive
+lower bound on $F_k$ also suffices by the preceding phase
+estimate and part (1) (at $k=1$, $a=T=0$ one has $U=1$).
+Otherwise bisect the longer of the intervals in $40a$ and $T$.
+The following table gives the numbers of accepted rectangles
+in the two tests. The verifier halts with an error for any
+unresolved rectangle at depth $38$.
+\[
+ \begin{array}{c|r|r|r}
+ n&k=0\ \text{original}&k=1\ \text{original}&\text{Corrected form}\\ \hline
+ 6&65&16&75004\\7&90&13&46971\\8&73&13&37989\\
+ 9&86&13&9629\\10&51&12&3861
+ \end{array}
+\]
+This proves the two strict bounds, including the limits.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:sign}]
+First take $s=n$. In the radial mode part (1) of
+Lemma~\ref{l:bounded}, together with the estimate for $T\ge8$
+and continuity, gives $0<\Theta_0(r_n,n)<\pi$ for every $T>0$,
+with $(\pi-\Theta_0)/T$ having a positive limit at zero.
+Monotonicity extends this to $a\ge r_n$, $a<1$.
+For degree one the second check in part (1) likewise gives
+$\Theta_1(0,n)<\pi$ for every $T>0$. The phase decreases with $a$.
+Thus at powers where $\eta$ changes, the uncorrected form and
+the fully corrected form both satisfy the strict estimates.
+Lemmas~\ref{l:polys} and \ref{l:bounded} give the required
+convex combination throughout $0\le a\le a_1$.
+
+We justify stability under the small perturbations of $s,a$.
+On the support of $\eta$ we have $|u_0-0.026|\le0.0261$
+by the choice of $\ell_0$. For $k\ge40$ or $T\ge8$ the
+correction is nonnegative by Lemma~\ref{l:polys}. In these
+regions the original phase remains positive by concavity and
+monotonicity, and tends uniformly to zero as $k+T\to\infty$
+by the series for $\gamma'$, as in \cite[Lemma 3.2]{I}.
+For bounded $k\ge40$ at $T=0$, its quotient by $T$ has a
+positive limit. For each fixed degree, Stirling's formula gives
+$|\mathcal C_k|\asymp T^{-(d-s+1)+2a}$ at infinity, and
+$T\Theta_k\to(s+1)(d+1-s-2a)/4$ uniformly on the compact
+parameter sets, by integrating
+$\gamma'(w)=\pi/2+(1/2-w)/T+O(T^{-3})$.
+These bounds allow the stated exponent $12$.
+
+On the remaining compact frequency ranges the correction divided
+by $T^2$ is continuous up to $T=0$. So is the original quotient
+except at $k=1$, $a=T=0$. There write
+$\mathcal C_1=2(a+i\tau)R/(a^2+\tau^2)$, where $R$ is smooth,
+$R(a,0)>0$ and $\operatorname{Im}R=O(\tau)$ uniformly near
+$s=n$. Thus $t_1\ge c\tau^2/(a^2+\tau^2)$ for small $|a|,|\tau|$.
+Adding a bounded multiple of $\tau^2$ preserves this estimate on
+a smaller neighborhood. Compactness now gives all the assertions.
+\end{proof}
+
+
+\section{Variable powers and the limiting plane}\label{s:glue}
+
+We give the details that allow the preceding form to replace the
+one in \cite{I}. This step matters even for the integer assertion.
+The quadratic form is tested on small pieces at a range of different
+powers. At a fixed center our correction can be large, and at the
+limiting plane a formally symmetric interchange of integrals would
+involve divergent integrals.
+
+\subsection{The windows of logarithmic radii}
+
+Use the notation and assumptions of \cite[Section 4]{I}.
+In particular $\theta(x,r)=r^{-s}\mu(B(x,r))\le1$,
+$\varepsilon$ bounds the field on the support,
+$t_r=\log(1/r)$, and the logarithmic slope $a(t)$ decreases from
+$0<a_1<1$ to $-\ell$, with $|a'|\le\delta$ and
+$0<\ell\le\ell_0$ as in Proposition~\ref{p:sign}, $0\le s-n\le\ell_0$. Write
+\[
+ \widehat w(r)=\exp\left(2\int_0^{t_r}a(h)\,dh\right),\qquad
+ W=\int_0^1\widehat w(r)\,\frac{dr}{r}.
+\]
+The energy is the integral of $\widehat w(r)\theta(x,r)^2$
+against $d\mu(x)\,dr/r$ over $B(0,1)\times(0,1)$, denoted by $E$.
+The ball in its definition is chosen within a factor two of the
+supremum over unit balls. Let $d\mu_x(v)=d\mu(x+v)$.
+Take the cutoff $\chi$ of \cite[Section 4]{I}, supported in $B(0,2)$.
+For the window of width $2L$ about $iL$ put $a_i=a(iL)$,
+$r_i=e^{-iL}$, $w_i(r)=\widehat w(r_i)(r/r_i)^{-2a_i}$ and
+$\lambda_i=\psi_i(t_X)\mu_x+\nu_i$ as there. Here $\psi_i$
+form a smooth square partition of unity, with $|\psi_i'|\le C/L$,
+and $\nu_i$ corrects the first harmonic so that the primitive of the
+localized field is the old primitive times $\psi_i$.
+The superscript $\kappa$ denotes the smoothing of that section by
+random rotations and dilations at distance $O(\kappa)$ from the
+identity, $\kappa=e^{-L}$.
+
+\begin{lemma}\label{l:win}
+For $\delta L^2\le1$ the absolute value of
+\[
+ \sum_{i\ge2}\widehat w(r_i)r_i^{2a_i}\int\chi(x)
+ \iint \eta(a_i) N_{s+a_i}(v,u)\,d\lambda_i^\kappa(v)
+ \,d\lambda_i^\kappa(u)\,d\mu(x)
+\]
+is bounded by
+\[
+ C(L^{-1}+\delta L^2)(E+1+\varepsilon^2 W)+C_L(1+\sqrt E).
+\]
+\end{lemma}
+\begin{proof}
+The cutoff $\eta$ is supported where $|a|\le0.311$, and we
+understand the kernel as zero off that range. Set $a_M=a(t_M)$
+and define
+\[
+ U(v,u)=\mathbf1_{\{M\le1\}}\,\widehat w(M) M^{2a_M}
+     \eta(a_M)N_{s+a_M}(v,u).
+\]
+The coefficient and the power here are the same at all three
+vertices. Consequently the integral of $U$ against
+$\chi(x)d\mu(x)d\mu(y)d\mu(z)$, with $v=y-x$, $u=z-x$, is
+unchanged if we subtract $(\chi(x)+\chi(y)+\chi(z))/3$ from $\chi(x)$.
+This gains $CM$. By Lemma~\ref{l:geom},
+\[
+ |U|\le C(lM)^{-s}(l/M)^{0.28}\widehat w(M)\mathbf1_{\{M\le1\}}.
+\]
+Take the common endpoint of the shortest and an adjacent comparable
+long side as center. Decompose both distances dyadically and sum
+the short distance using $\theta\le1$. The integral after subtraction
+is at most
+\[
+ C\int_{B(0,4)}\int_0^2 r\widehat w(r)\theta(x,r)
+                 \frac{dr}{r}\,d\mu(x)\le C(1+\sqrt E).
+\]
+Here and below a bounded enlargement of dyadic radii is harmless
+by the two power bounds on $\widehat w$ and monotonicity of ball
+masses. The last estimate uses $\int_0^2r^2\widehat w(r)\,dr/r\le C$
+since $a_1<1$.
+
+For the comparison with the windows put
+$B=(lM)^{-s}(l/M)^{1/4}\widehat w(M)$. The integral of
+$B(1+\log(M/l))^2$ for $M\le1$, $|x|\le2$, is bounded by
+$C(E+1)$ by the argument of \cite[Lemma 4.3]{I}. Indeed, use the same
+dyadic decomposition and Cauchy--Schwarz, since for $l\le M$ we have
+$\widehat w(M)/\widehat w(l)\le (M/l)^{2\ell_0}$. After splitting
+the weights the summable factor is
+$(l/M)^{1/4-\ell_0}(1+\log(M/l))^2$.
+Replacing $1$ by $\sum_i\psi_i(t_X)\psi_i(t_Y)$ thus costs
+$O(L^{-2})(E+1)$ by the square partition identity. The omitted
+$i\le1$ have $M\ge e^{-2L}$ and cost $O_L(1)$ by $\theta\le1$.
+
+For $X,Y$ in window $i\ge2$, $M$ lies between $e^{-(i+1)L}$
+and $2e^{-(i-1)L}$. Integration of the slope bound gives
+$|\log(w_i(M)/\widehat w(M))|\le C\delta L^2$ and
+$|a_i-a_M|\le C\delta L$. Lemma~\ref{l:geom} shows that replacing
+$U$ by the corresponding frozen kernel costs $O(\delta L^2) B$
+pointwise. If $Z\ge\sqrt\kappa X$, smoothing changes the latter by
+at most $C\sqrt\kappa B$ by the derivative bound.
+For $Z<\sqrt\kappa X$ the long lengths remain comparable to $M$.
+The perturbed difference has a density bounded by $C(\kappa M)^{-d}$
+and moves by at most $C\kappa M$. Its mean power $1/4-s$ is
+at most $C\max(Z,\kappa M)^{1/4-s}\le CZ^{1/4-s}$, so the smoothed
+kernel is still bounded by $CB$. The logarithm in the integral
+bound for $B$ is now at least $cL$, giving cost $O(L^{-2})(E+1)$.
+At each pair there are boundedly many overlapping windows.
+
+Finally, put $P(x,r)=\int_{|v|<r} K_s(v)\,d\mu_x(v)$.
+On its window $|\nu_i|\le C L^{-1}X^{s-d}|P(x,X)|\,dv$.
+For comparable radii the singularity $Z^{1/4-s}$ is integrable on
+the angular sphere with a uniform bound after scaling. For separated
+radii $B$ contributes $(\min(X,Y)/\max(X,Y))^{1/4}$.
+To see the resulting estimate explicitly, on a dyadic annulus of
+radius $r$ the radial mass divided by $r^s$ is at most
+$C\theta(x,2r)$ for $\mu_x$, and at most
+$C L^{-1}(\int_{r/2}^{2r}|P(x,q)|^2\,dq/q)^{1/2}$ for $\nu_i$.
+After distributing the square roots of the weights, the matrix
+between annuli decays as $2^{-(1/4-\ell_0)|j-j'|}$. Summing by
+Cauchy--Schwarz and using the bound for $\widehat w|P|^2$ in
+\cite[Section 4, long-range part]{I}, all terms involving $\nu_i$
+therefore cost at most $CL^{-1}(E+1+\varepsilon^2W)$.
+\end{proof}
+
+\subsection{The boundary term at a plane}
+
+Let $L$ now be a linear $n$-plane, $n$ as in \eqref{eq:direct}. Put $N=N_n$.
+For a smooth $\psi$ equal to zero on $(-\infty,0]$ and one on
+$[1,\infty)$ put $p(t)=\psi((t-2)/\Lambda)$, $\Lambda\ge2$.
+The following estimate controls the end of the interval of scales
+where the limiting measure becomes flat.
+
+\begin{lemma}\label{l:boundary}
+The integral
+\[
+ \int_{L\times L}N(v,u)
+     [p(t_X)p(t_Y)-p(t_M)^2]\,dv\,du
+\]
+is absolutely convergent and is $O(1/\Lambda)$.
+\end{lemma}
+\begin{proof}
+Disintegrate $dv\,du$ in the triangle with vertices $0,v,u$.
+Let $A,B,C$ be its angles in that order, and let $R$ be the
+diameter of its circumcircle. Then
+$(X,Y,Z)=R(\sin C,\sin B,\sin A)$. At fixed $A$ the absolute
+Jacobian of $(R,B)\mapsto (X,Y)$ is $R\sin A$.
+The radial factor $X^{n-1}Y^{n-1}\sin^{n-2}A$ thus yields
+\[
+ N\,dv\,du = c_n\,F(A,B,C)\,dA\,dB\,\frac{dR}{R},\quad
+ F=(\sin A\sin B\sin C)^{n-1}N\big|_{R=1}
+\]
+after integration over orientations. Write $d\alpha=dA\,dB$ on
+the open angle simplex. The cyclic sum of $F$ is zero. Moreover
+$\int F\,dB=0$ for every $A$, since
+$\rho=\sin B/\sin C$ has $d\log\rho=\sin A\,dB/(\sin B\sin C)$
+and \eqref{eq:angularzero} applies.
+
+All moments of order at most two of the absolute logarithms of
+these sines against $|F|\,d\alpha$ are finite. Indeed, at $X=1$
+the measure is
+$\sin^{n-2}A\,\rho^n |N(\omega,\rho\omega')|\,dA\,d\rho/\rho$.
+The tails have power decay by Lemma~\ref{l:geom}, and at
+$\rho\sim1$, $A\sim0$ the only extra singularity is bounded by
+$C(|1-\rho|+A)^{0.6-n}$. Use
+$\sin B=\rho\sin A/Z$ and $\sin C=\sin A/Z$ in these coordinates.
+
+With $t=t_M$, put $h_X=\log(M/X)$, $h_Y=\log(M/Y)$.
+The expression in brackets vanishes off an interval of length
+at most $\Lambda+h_X+h_Y$. Its integral in $t$ equals
+\[
+ \tfrac12(h_X+h_Y)
+ -\tfrac12\int_{\mathbb R}[p(t+h_X)-p(t+h_Y)]^2\,dt.
+\]
+The last integral is at most $C(h_X-h_Y)^2/\Lambda$. The first
+term integrates to zero against $F$. Indeed, for
+$m=\max(\sin A,\sin B,\sin C)$,
+\[
+ h_X+h_Y=2\log m-\log(\sin A\sin B\sin C)+\log\sin A .
+\]
+The first two terms are symmetric and the last uses the cancellation
+at fixed $A$. This proves the assertion.
+\end{proof}
+
+\subsection{Passage to the limit in the top window}
+
+Suppose that $\nu_i$ are as in \cite[Proposition 5.4]{I}, requiring in (N3) only the term with $q^{3\ell_0}$,
+$s_i=n+b_i$, $b_i\downarrow0$ (allowing $b_i=0$), and
+$\nu_i\to c\mathcal H^n|_L$ vaguely. Monotonicity of the sequence
+$b_i$ is immaterial. In the notation of that paper take
+$\lambda_x=p(t_X)\nu_{i,x}+n_x$, with the first harmonic correction
+$n_x$ defined as for $\nu_i$ in the window construction above.
+Here $a=-b_i$, so the added kernel is precisely $N_n$.
+
+\begin{lemma}\label{l:top}
+We have
+\[
+ \limsup_{i\to\infty}\left|\int\chi(x)
+ \iint N_n(v,u)\,d\lambda_x(v)\,d\lambda_x(u)\,d\nu_i(x)\right|
+ \le C/\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $\Lambda$, $n_x$ is supported on
+$e^{-2-\Lambda}\le X\le e^{-2}$, with density bounded by
+$C_\Lambda |P(x,X)|$. The primitive $P$ tends to zero in
+$L^2(d\nu_i(x)\,dX)$ on this range for $x\in B(0,3)$ by
+\cite[Section 6, fields, part (2)]{I}. Integrating in the angular
+variable of $n_x$ bounds the kernel against the other factor by
+$C_\Lambda(1+Y^{1/4-s_i})$ on $Y\le1$. For the $\nu_{i,x}$ factor
+the latter integral is bounded in $L^2(d\nu_i(x))$ by (N3)
+of \cite{I}: dyadically the sum to estimate has terms
+$2^{-j/4}\theta_{\nu_i}(x,2^{-j})$. For two $n_x$ factors one
+uses the compact radial interval twice. These terms tend to zero.
+
+For the remaining term subtract $p(t_M)^2$ inside the bracket of
+Lemma~\ref{l:boundary}, and treat the removed part by subtracting
+the three-point average from $\chi$ as in Lemma~\ref{l:win}.
+This gains $CM$. The integrals left after these operations are
+uniformly integrable. Here is a direct estimate. Write
+\[
+ D_j(x)=2^{-3\ell_0j/2}\theta_{\nu_i}(x,2^{-j}),\qquad j\ge0.
+\]
+Condition (N3) gives a uniform bound on
+$\sum_j\int_{B(0,6)}D_j^2\,d\nu_i$ using the next larger radius
+and the local mass bound (N1). On $l\sim 2^{-j}\le M\sim2^{-k}$
+the contribution with the extra $M$ is at most a constant times
+the integral of $D_jD_k$ multiplied by
+\[
+ M^{1+2b_i-3\ell_0}(l/M)^{0.6+b_i-3\ell_0/2}
+       \le C2^{-j/4}2^{-(j-k)/4},
+\]
+where, as before, one can enlarge the radii by a fixed factor.
+The difference of cutoffs vanishes for $M<e^{-2-\Lambda}$, so
+the same estimate with constant $C_\Lambda$ suffices there.
+The tails thus go to zero uniformly. Off the diagonals the
+integrands are continuous with compact support.
+
+On the plane the term with the difference of the spatial cutoffs
+is zero by translation in $x$ along $L$. The remaining integral is
+$c^3\int_L\chi\,d\mathcal H^n$ times the integral of
+Lemma~\ref{l:boundary}. This proves the bound.
+\end{proof}
+
+\subsection{Uniform estimates to the right of the integer}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We prove the density estimate with one constant on a right
+neighborhood of each integer in \eqref{eq:direct}. The reductions in Section~\ref{s:descent} then give \eqref{eq:mainrange}. We use the argument of \cite[Sections 4--6]{I}
+with two changes. At a frozen power we insert the corrected form.
+In choosing the scales we keep the final slope of the weight fixed
+even when $s$ tends to $n$. This lets us choose the weight before
+the member of the sequence on which it will be used.
+
+If the uniform density estimate fails, the normalization of
+\cite[Section 5.1]{I} gives $s_j=n+b_j$, $b_j\ge0$, $b_j\to0$,
+and measures $\mu_j$ of the stated class with
+\[
+ \sup_{x,r}\theta_j(x,r)=\theta_j(0,1)=1,\qquad
+ \varepsilon_j:=\sup_{\supp\mu_j}|R^{s_j}\mu_j|\longrightarrow0 ,
+ \qquad \theta_j(x,r)=r^{-s_j}\mu_j(B(x,r)).
+\]
+Here each exponent comes with a single measure. We will show
+for each $0<a_1<1$ that
+\begin{equation}\label{eq:uniformenergy}
+ \sup_{T\ge1}\limsup_{j\to\infty}\ \sup_{p\in\mathbb R^d}
+ \int_{B(p,1)}\int_0^T e^{2a_1t}
+      \theta_j(x,e^{-t})^2\,dt\,d\mu_j(x)<\infty .
+\end{equation}
+
+\emph{The scale estimate.}
+Fix $a_1$ and take $\ell_0$ from Proposition~\ref{p:sign}.
+In \cite[Section 4]{I} the identity for the variable weight is
+unchanged. The upper bound in the proof of \cite[Lemma 4.4]{I}
+uses no sign, and Lemma~\ref{l:win} gives the same bound for the
+correction. Proposition~\ref{p:sign} and Plancherel give the
+derivative estimate of \cite[Lemma 3.4]{I} for $\mathcal Q_a^+$,
+uniformly for the compact families of smooth tests used there.
+Thus \cite[Proposition 4.5]{I} holds with its original statement.
+
+Suppose \eqref{eq:uniformenergy} fails. For each $i$ choose $T_i$
+so that the limsup exceeds $2i$. Take the smooth slope $a^i$
+of \cite[Section 4]{I} equal to $a_1$ up to $T_i$ and equal to
+$-\ell_0$ near infinity, with $|(a^i)'|,|(a^i)''|\le\delta_i$
+where $\delta_i\downarrow0$. Define $\widehat w_i,W_i$ by this
+slope and put $M_i=(1+W_i)^{1/2}$. Each $M_i$ is finite.
+Now choose increasing $j_i$ for which the supremum over $p$ at
+$T_i$ exceeds $2i$ and
+\begin{equation}\label{eq:smallmass}
+        (b_{j_i}+\varepsilon_{j_i})M_i^4\le i^{-1}.
+\end{equation}
+The choices are compatible since both sequences tend to zero
+and $M_i$ is already fixed. Translate a copy of $\mu_{j_i}$
+so its full weighted energy $E_i$ on $B(0,1)$ is within a
+factor two of the supremum over unit balls. Then $E_i\ge i$
+and $\varepsilon_{j_i}^2W_i\le1$. Use the translated copy
+throughout the selection of scales.
+
+\emph{The rescaled measures.}
+As in \cite[Section 5.2]{I}, take the window lengths tending to
+infinity sufficiently slowly to obtain the vanishing normalized
+derivative estimates there. In the probability measure of
+\cite[Lemma 5.2]{I}, the pair $(x,r)$ has weight proportional
+to $\chi(x)\widehat w_i(r)\theta_{j_i}(x,r)^2$ against
+$d\mu_{j_i}(x)\,dr/r$, with normalizing constant at least $E_i$.
+Require
+\[
+                  \theta_{j_i}(x,r)\ge M_i^{-1}.
+\]
+The probability lost is at most $CW_i/(M_i^2 E_i)\to0$.
+In part (d) of that lemma retain only the summand $q^{3\ell_0}$
+in the definition of $g_i$. Its proof uses
+$\int_0^1 q^{3\ell_0-2\ell_0}\,dq/q=1/\ell_0$.
+Parts (a), (c) and (e) are unchanged. Hence the choices can
+be made simultaneously.
+
+Write $s=s_{j_i}$, $b=b_{j_i}$ and $\varepsilon=\varepsilon_{j_i}$.
+At a chosen pair $(x_i,r_i)$ let
+\[
+ \nu_i=\frac{\mu_{j_i}(x_i+r_i\,\cdot)}
+             {r_i^s\theta_{j_i}(x_i,r_i)},\qquad V_i=R^s\nu_i .
+\]
+We have (N1) of \cite{I}, and
+\begin{align}
+ \sup_{x,r}\theta_{\nu_i}(x,r)&\le M_i,\qquad
+ \sup_{\supp\nu_i}|V_i|\le\varepsilon M_i\to0,
+ \label{eq:rescaledgrowth}\\
+ \int_{B(0,R)}\int_0^1 q^{3\ell_0}
+       \theta_{\nu_i}(x,q)^2\,\frac{dq}q\,d\nu_i(x)&\le C_R
+       \qquad(R\ge1).\label{eq:weakN3}
+\end{align}
+The last bound suffices for the diagonal estimate and absence
+of atoms in \cite[Section 5.3]{I}. The homogeneity argument
+therefore gives a subsequential limit $c\mathcal H^n|_L$ with
+$c>0$ and an $n$-plane $L$. After a fixed translation we may
+take $L$ linear. The bounds on masses of large balls persist
+with changed constants.
+
+\emph{The two estimates at the small scales.}
+We detail the changes to \cite[Section 6]{I} caused by omitting
+the weight $2bq^{2b}$ from (N3). Write $P(x,r)$ for the primitive
+of $\nu_i$ and $w(r)=r^{2b}v_1(r)$ as there.
+The first two field estimates use only (N1), the smallness
+of the field and \eqref{eq:weakN3}. In particular the primitive
+tends to zero in local mean square on each fixed interval of
+radii bounded away from zero.
+Apply the unweighted bound of \cite[Lemma 4.1]{I} to $\nu_i/M_i$.
+Its growth is at most one, and its field on the support is at
+most $\varepsilon\le1$. The difference between the smooth and
+sharp cutoffs for this measure is bounded by a constant by growth.
+Rescaling the field and the integrating measure gives
+\begin{equation}\label{eq:primitiveuniform}
+ \sup_{0<r\le1}\int_{B(0,3)}|P(x,r)|^2\,d\nu_i(x)\le C M_i^3 .
+\end{equation}
+Since $\int_0^1|w'(r)|\,dr\le C$ uniformly for $b\ge0$,
+integration by parts in $r$ and Minkowski's inequality give
+$\|(wK_s)*\nu_i\|_{L^2(B(0,3),\nu_i)}\le C M_i^{3/2}$.
+By the local mass bound and \eqref{eq:smallmass},
+\[
+ \left|\int\chi V_i\cdot((wK_s)*\nu_i)\,d\nu_i\right|
+       \le C\varepsilon M_i^{5/2}\longrightarrow0 .
+\]
+This is the small-field term in the identity of
+\cite[Section 6.2]{I}. For the low frequencies in degree one,
+\[
+ b^2\int_{B(0,3)}\int_0^1r^{2b}|P(x,r)|^2\frac{dr}r\,d\nu_i(x)
+       \le C b M_i^3\longrightarrow0 .
+\]
+At $b=0$ the term is zero. All the uniform integrability
+estimates in the identity use only \eqref{eq:weakN3} and (N1).
+For example, in the terms with a difference of spatial cutoffs
+the dyadic factors at radii $l\le M\le1$ after removing the two
+density factors are bounded by $Cl$. Distributing the weights
+of \eqref{eq:weakN3} leaves
+$l^{1-3\ell_0}(l/M)^{3\ell_0/2}$, summable by Cauchy--Schwarz
+with a positive power of $l$ to spare.
+
+\emph{Exclusion of the plane.}
+The proof of Lemma~\ref{l:top} likewise uses only
+\eqref{eq:weakN3} from (N3). At $a=-b$ we have $s+a=n$ and
+$\eta(-b)=1$ for large $i$. The upper estimate in
+\cite[Lemma 6.1]{I} uses no positivity. Adding
+Lemma~\ref{l:top} gives the same bound for the corrected form.
+The two spectral lower bounds of Proposition~\ref{p:sign} and
+the degree-one estimate just proved give the full conclusion of
+\cite[Lemma 6.2]{I}. To apply the form when the localized
+measure reaches the origin, one may first cut off at an inner
+radius and correct the first harmonic as in the windows.
+For fixed $i$, $P(x,r)=O_i(r^{d-s})$ makes these densities
+uniformly bounded as the inner radius tends to zero.
+The spatial integrals converge by local integrability, and
+the spectral lower bounds pass by Fatou's lemma.
+
+The geometric argument following \cite[Lemma 6.2]{I} uses
+the resulting defect estimate, the large-ball mass bound
+and convergence to the plane. It excludes this limit by
+showing that the Gaussian density cannot decay to zero at
+small scales, contrary to bounded density for each fixed $i$.
+This proves \eqref{eq:uniformenergy}.
+
+Return to the original, untranslated measures $\mu_j$.
+Any vague subsequential limit has growth at most one, has mass
+at least one on the closed unit ball, and is reflectionless
+for $R^n$ by \cite[Section 5.1]{I}.
+Passing to the lower limit on each finite scale interval in
+\eqref{eq:uniformenergy} and then letting $T\to\infty$ gives
+the square integrability required by \cite[Theorem 3]{I}
+for every exponent below two. This contradicts that theorem.
+Finally \cite[Section 7]{I} passes from density to the maximum
+with uniform constants, since its geometric series and kernel
+bounds are uniform on compact subintervals of $0<s<d$.
+\end{proof}
+
+
+\section{Reflectionless measures just above integer orders}\label{s:reflection}
+
+We give a second application of the weighted kernels. In this section
+$(d,n)$ ranges over the pairs treated directly in Proposition~\ref{p:sign}. Balls are open, and $\mu$ is a nonnegative Borel measure with
+$\mu(B(x,r))\le r^s$ for all balls. It is \emph{reflectionless} for
+$R^s$ if the following vector vanishes for every compactly supported
+Lipschitz function $f$ with $\int f\,d\mu=0$:
+\[
+\begin{aligned}
+ &\frac12\iint K_s(x-y)
+ [f(y)g(x)-f(x)g(y)]\,d\mu(x)\,d\mu(y)\\
+ &\qquad+\int (1-g(x))\int K_s(x-y)f(y)\,d\mu(y)\,d\mu(x).
+\end{aligned}
+\]
+Here $g$ is compactly supported and Lipschitz, with $g=1$ near
+$\supp f$. The Lipschitz bound controls the diagonal, and the zero
+mean gives decay $O(|x|^{-s-1})$ in the outer integral at infinity.
+Oddness gives independence of $g$.
+
+\begin{theorem}\label{t:reflection}
+After decreasing $\epsilon_*$ in Theorem~\ref{t:main} if necessary,
+for each pair $(d,n)$ in Theorem~\ref{t:main} and $n<s<n+\epsilon_*$ every such reflectionless measure is zero.
+\end{theorem}
+
+This answers Question~1.2(a) of Jaye and Nazarov \cite{JN} for
+these right neighborhoods, which lie outside the range of \cite[Theorem 1]{Z}.
+The proof in \cite{Z} needs two estimates with different roles for
+the center of the quadratic form. At small scales all three points
+are integrated against the same smooth density. Here the correction
+preserves the integral exactly. In the final estimate the center
+ranges over the whole measure while the other two points are cut
+off. At that stage only powers $a\ge1/2$ occur, where the original
+multiplier is already positive.
+
+\subsection{The full interval of powers}
+
+Set $s'=s+2a$, $\sigma=s+a$ and $b=1-a$. In the notation of
+\cite{CI,Z}, $\kappa=2a$ and the parameter called $a$ in \cite{Z}
+is our $b$. Write $t_k^+$ for the multiplier of
+Proposition~\ref{p:sign}, using $t_k^+=t_k$ where $\eta=0$.
+
+\begin{lemma}\label{l:powers}
+For $n\le s\le n+\epsilon_*$ and $0<a<1$, each fixed $k$ satisfies
+\[
+ t_k^+(\tau)\ge c_k\min\{\tau^2,|\tau|^{-d}\},\qquad \tau\ne0.
+\]
+For $1/2\le a<1$ one also has
+\begin{equation}\label{eq:radialpole}
+ t_0(\tau)\ge c\min\left\{\frac{\tau^2}{b^2+\tau^2},|\tau|^{-d}\right\}.
+\end{equation}
+The constants are uniform in $s,a$.
+\end{lemma}
+\begin{proof}
+Take $a_1=1/2$ in Proposition~\ref{p:sign} and decrease $\epsilon_*$
+to be smaller than the resulting $\ell_0$. Its large frequency
+bound allows the exponent $d$, since for fixed $k$ the original
+multiplier is comparable to $|\tau|^{s'-d-1}$ at infinity and the
+correction there is nonnegative.
+
+For $1/2\le a\le1$, $T>0$, put
+$u=(k+a-1)/2$, $p=(s+1)/2$, $q=(d+1-s-2a)/2$. The phase of
+\eqref{eq:t} is
+\[
+ \Theta=\gamma(u+p)+\gamma(u+q)-\gamma(u)-\gamma(u+p+q).
+\]
+It decreases with $a$. It is strictly below $\pi$ at $1/2$ by the phase
+estimates of Section~\ref{s:check} and their stability, and is
+strictly positive at $1$ by concavity. For each $k\ge1$ all four
+arguments of $\gamma$ stay positive. The limit of $\Theta/T$ at
+zero is strictly positive by strict concavity of $\Psi$ on
+$(0,\infty)$, since the two inner arguments have the same sum
+as the outer two. At infinity the same Stirling estimate holds
+up to $a=1$, with $T\Theta\to pq$ uniformly for fixed $k$.
+This proves the claim for $k\ge1$ by compactness.
+
+For $k=0$, recurrence in the second numerator factor in
+\eqref{eq:t} gives $\mathcal C_0=-2G/(b+i\tau)$, where $G$ is
+smooth near $\tau=0$ with $G(s,a,0)>0$. Thus
+\[
+ t_0=\frac{2\tau^2}{b^2+\tau^2}
+ \left(\operatorname{Re}G-b\frac{\operatorname{Im}G}{\tau}\right).
+\]
+The bracket extends continuously to $\tau=0$. There it is positive
+at $b=0$, and for $b>0$ it is positive because
+$(\pi-\Theta)/T$ has a strictly positive limit at $a=1/2$ and
+$\Theta$ decreases with $a$. Compactness and the estimate at
+infinity give \eqref{eq:radialpole}.
+\end{proof}
+
+\subsection{Weighted square integrability}
+
+Let $n<s<n+\epsilon_*$, with $\epsilon_*<1/4$, and let
+$\kappa_{\rm c}=2(n+1-s)$. We first show that every reflectionless
+$\mu$ as above satisfies
+\begin{equation}\label{eq:finitepowers}
+ \int_B\int_0^1 \left(\frac{\mu(B(x,r))}{r^s}\right)^2
+ r^{-\kappa}\,\frac{dr}{r}\,d\mu(x)<\infty
+ \qquad(0<\kappa<\kappa_{\rm c})
+\end{equation}
+on every ball $B$. No uniform bound as $s\downarrow n$ is needed
+in this step.
+
+For $0<\kappa\le\kappa_{\rm c}$ let $a=\kappa/2$.
+Take $d\rho$ to have a nonnegative bounded density of compact
+support. Let $Q_x(\rho)$ be the form of \cite[Theorem 7]{CI}.
+Parts (a) and (b) of that theorem apply since $1<s<s'<d$.
+The multiplier denoted there by $\beta_k$ is $t_k/(2\pi)$ by
+\eqref{eq:t}. In particular their formula applies with no moment
+condition on $\rho$. Put
+\[
+ Q_x^+(\rho)=Q_x(\rho)+\eta(a)
+   \iint N_\sigma(y-x,z-x)\,d\rho(y)\,d\rho(z).
+\]
+As before the added term is taken to be zero off the support of
+$\eta$. Lemma~\ref{l:geom} gives absolute integrability, including
+when all three points coincide in the limit. Indeed on dyadic
+shells of shortest and longest lengths $l,M$ the volume factor
+is $O(l^{d}M^{d})$. The radial and angular transform of
+Lemma~\ref{l:transfer} therefore gives the multiplier
+$t_k^+/(2\pi)$ for $Q_x^+$. Equivalently one may first omit a
+ball about $x$ and pass to the limit in the correction by the
+integrable convolution kernel in logarithmic polar coordinates.
+The vertex sum now gives
+\begin{equation}\label{eq:samecenters}
+ \int Q_x^+(\rho)\,d\rho(x)
+ =\int (K_s*\rho)\cdot(K_{s'}*\rho)\,d\rho .
+\end{equation}
+
+For a spherical harmonic $Y$ and $\varphi\in C_c^\infty(0,\infty)$
+with $\int_0^\infty\varphi(t)t^{\sigma-1}\,dt=0$, put
+\[
+ S_r\rho(x)=r^{-\sigma}\int
+ \varphi(|y-x|/r)Y\left(\frac{y-x}{|y-x|}\right)\,d\rho(y).
+\]
+The Mellin transform of the test has squared modulus bounded by
+$C\min\{\tau^2,|\tau|^{-d}\}$ by the zero moment and integration
+by parts. Plancherel, Lemma~\ref{l:powers} and
+\eqref{eq:samecenters} yield
+\begin{equation}\label{eq:sfcorrected}
+ \int\int_0^\infty |S_r\rho(x)|^2\,\frac{dr}{r}\,d\rho(x)
+ \le C_{\varphi,Y}\int (K_s*\rho)\cdot(K_{s'}*\rho)\,d\rho.
+\end{equation}
+The constant is uniform for $\kappa$ in this range with fixed $Y$,
+fixed compact support of the tests away from zero and bounded
+derivatives up to a fixed order.
+
+This is the integrated estimate of \cite[Lemma 3.2]{CI}.
+For clarity, in \cite[Proposition 6.3, Step 4]{CI} it is used with
+$\rho$ the mollification of a compactly supported part of $\mu$.
+The preceding steps use only the nonintegrality of
+$\sigma\in[s,s+\kappa_1/2]$ for $0<\kappa_1<\kappa_{\rm c}$ and
+the growth bound. The mollification and reflectionless estimates
+of Sections 4 and 5 there involve just the right side of
+\eqref{eq:sfcorrected}, which is unchanged.
+Thus the proof of that proposition applies, and the absorption
+and induction on $\kappa$ in \cite[Lemma 7.1 and Proposition 7.2]{CI}
+give \eqref{eq:finitepowers}. This supplies precisely
+\cite[Lemma 2.1]{Z}.
+
+\subsection{The estimate with unrestricted centers}
+
+\begin{proof}[Proof of Theorem~\ref{t:reflection}]
+By Section~\ref{s:descent} it suffices to consider the pairs
+treated directly in Proposition~\ref{p:sign}.
+Suppose $\mu\ne0$. Normalize by dividing by its supremal
+$s$-density, translating and dilating so that
+$\mu(B(0,1))\ge1/2$ and the growth bound is still one.
+Choose
+\[
+ b=2(s-n),\qquad a=1-b,\qquad 1<\kappa=2a<\kappa_{\rm c}.
+\]
+Take $0\le\chi\le1$ smooth, supported in $B(0,2)$ and identically
+one on $B(0,1)$, and now let $\rho=\chi\mu$. Define
+\[
+ P(y)=\int |y-z|^{1-s'}\,d\rho(z),\qquad
+ \mathcal L\chi(y)=\int
+ \frac{\chi(y)-\chi(x)}{|y-x|^{s+1}}\,d\mu(x).
+\]
+Use the original form $Q_x$ with its symmetric kernel as in
+\cite[Section 3]{Z}. By \eqref{eq:finitepowers} the proofs of
+\cite[Lemmas 2.2, 3.1 and 4.1]{Z} apply. They give absolute
+integrability of that kernel, the bound $|\mathcal L\chi|\le C$
+almost everywhere on $B(0,8)$ and the identity
+\begin{equation}\label{eq:unrestricted}
+ \mathcal E:=\int Q_x(\rho)\,d\mu(x)
+   =\frac{b}{s'-1}\int P\,\mathcal L\chi\,d\mu.
+\end{equation}
+Here the first term in the symmetric kernel integrates to zero
+by the vanishing of the field differences, and antisymmetry in
+the other term produces $\chi(y)-\chi(x)$. The bound for
+$\mathcal L\chi$ is uniform as $s\downarrow n$.
+
+Since $a>1/2$, the correction vanishes. The approximation by
+rotations and dilations in \cite[Lemma 5.4]{Z} thus gives the
+radial lower estimate for $Q_x(\rho)$ from Lemma~\ref{l:powers}.
+In detail, let $h_x$ denote the image of $|y-x|^{-\sigma}d\rho(y)$
+under $y\mapsto t=\log|y-x|$. It is finite for $\mu$-almost every
+$x$ by \eqref{eq:finitepowers} with an exponent strictly between
+$\kappa$ and $\kappa_{\rm c}$. For such $x$, up to a null set,
+\[
+ Q_x(\rho)\ge c\int_{\mathbb R}
+ \min\left\{\frac{\tau^2}{b^2+\tau^2},|\tau|^{-d}\right\}
+ |\widehat h_x(\tau)|^2\,d\tau.
+\]
+Consequently for every Schwartz function $u$ of zero integral,
+\[
+ \left|\int u\,dh_x\right|^2\le C Q_x(\rho)
+ \int_{\mathbb R}|\widehat u(\tau)|^2
+ \left(1+\frac{b^2}{\tau^2}+|\tau|^{d}\right)d\tau .
+\]
+We recall the two tests of \cite[Section 6]{Z}. For $|x|<8$ take
+$u(t)=bE(bt)$ with $E$ a Schwartz function of integral zero equal
+to $e^t$ for $t\le3$. Since $t\le\log10$ on the support of $h_x$
+and $1-s'+\sigma=b$, the left side is $(bP(x))^2$.
+Rescaling the frequency variable gives $(bP(x))^2\le CbQ_x(\rho)$.
+For $|x|<1$ take $u$ smooth and compactly supported, identically
+one on $[\log(1/4),\log3]$, nonnegative to the left of $\log3$,
+with its integral adjusted to zero to the right of $\log3$.
+At least $1/2-4^{-s}$ units of $\rho$ lie in the corresponding
+annulus, so $Q_x(\rho)\ge c>0$ uniformly there.
+
+For $|y|\ge8$ we have $|P(y)\mathcal L\chi(y)|\le C|y|^{-s-s'}$.
+The growth bound, Cauchy--Schwarz and \eqref{eq:unrestricted} give
+\[
+ c/2\le\mathcal E\le C\sqrt{b\mathcal E}+Cb,
+ \qquad\text{hence}\qquad \mathcal E\le C'b.
+\]
+This is impossible for all sufficiently small $s-n>0$.
+\end{proof}
+
+
+\section*{Acknowledgment}
+I asked for a search for open problems that had attracted sustained
+attention and for the strongest earlier results on each problem
+to be checked before pursuing it. This led to the first open
+integer case identified in the problem list \cite{Q}.
+Astra, an AI assistant from OpenAI, selected this case, developed
+the weighted correction and the proof, carried out the computations
+and independent checks, and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\fontsize{11bp}{16bp}\selectfont
+\raggedright
+\setlength{\itemsep}{4bp}
+\setlength{\parsep}{0pt}
+\bibitem{Arb}
+F. Johansson, Arb: efficient arbitrary-precision midpoint-radius
+interval arithmetic. \arxiv{1611.02831}.
+\bibitem{EN}
+V. Eiderman and F. Nazarov,
+On the maximum principle for the Riesz transform,
+in \emph{50 Years with Hardy Spaces},
+Oper. Theory Adv. Appl. \textbf{261}, Birkhäuser, 2018, 257--266.
+\arxiv{1701.04500}.
+\bibitem{I}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/e23e0bd2c9e121f2f431ff42e945a4b6193aad20/paper/riesz-max-principle-integers/main.pdf}{The maximum principle for Riesz transforms of integer order},
+December 2026. See Theorems 1--3 and Sections 3--7.
+\bibitem{Q}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/e23e0bd2c9e121f2f431ff42e945a4b6193aad20/problems/N047-maximum-principle-for-riesz-transforms-below-cod/problem.tex#L270-L279}{Maximum principle for Riesz transforms below codimension one},
+problem N047, December 2026. See the list of remaining cases.
+\bibitem{CI}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/e23e0bd2c9e121f2f431ff42e945a4b6193aad20/paper/reflectionless-cubic-identity/main.pdf}{Reflectionless measures for Riesz transforms of non-integer dimension:
+non-existence for $1<s\le4/3$, and growth},
+December 2026. See Sections 3--7.
+\bibitem{Z}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/e23e0bd2c9e121f2f431ff42e945a4b6193aad20/paper/reflectionless-near-integers/main.pdf}{Reflectionless measures for Riesz transforms of dimension slightly
+larger than an integer}, December 2026. See Theorem 1 and Sections 2--7.
+\bibitem{JN}
+B. Jaye and F. Nazarov,
+Reflectionless measures for Calder\'on--Zygmund operators II:
+Wolff potentials and rectifiability,
+\emph{J. Eur. Math. Soc.} \textbf{21} (2019), 549--583.
+\arxiv{1507.08329}.
+\bibitem{N}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/600269d1df9f0367ff5b98432a597469b489391f/targets/riesz-null-forms-integer/constructor_A.md}{The $s$-Riesz transform as a sum of square functions:
+all $s\le13$ in every dimension, and all $s$ in dimensions $d\le50$},
+22 December 2026. See the definition of positivity and the
+construction of null forms.
+\bibitem{S}
+E. M. Stein, \emph{Singular Integrals and Differentiability Properties
+of Functions}, Princeton Mathematical Series \textbf{30},
+Princeton University Press, Princeton, NJ, 1970.
+\end{thebibliography}
+\end{document}

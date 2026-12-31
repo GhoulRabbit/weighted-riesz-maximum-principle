@@ -1,0 +1,95 @@
+The Riesz maximum principle through dimension fifteen and weighted null forms
+Verification of Lemmas 3.1 and 3.2, version 1.0, 31 December 2026
+
+Python 3.12.14, python-flint 0.9.0, exact rational polynomials and 95-bit Arb enclosures.
+The interval bounds form part of the proof. The analytic reductions, high-frequency
+phase estimates, boundary estimates and limiting arguments are in the paper.
+
+Commands run from the directory containing the scripts
+    python -B verify.py 6
+    python -B verify.py 7
+    python -B verify.py 8
+    python -B verify.py 9 10
+
+Running python -B verify.py from that directory checks all five pairs in sequence.
+Do not use the -O or -OO flags. The checks use assertions.
+The five cases required 432 rectangles for the original comparisons and
+173454 rectangles for the corrected forms. All four processes exited normally.
+
+SHA-256 hashes of the checked files
+paper.tex 30839f8d285e9f3ed445109244672690a2bd02ed1534375ed2776541da97a986
+verify.py 20fa590d1c1bbdf473a048ba50a27388502384fd92c50dcd42a044f4d0ae0757
+polynomials.py 0b03eafe3fab36bb0bb48221fa46fa2ed7793359bec8015d03c1f7ef5ae761c5
+
+Combined output
+
+Pair 16 6
+Original form, degrees zero and one: 65 16
+Angular tail verified. Positive coefficients: 81
+Degree 0 accepted rectangles 15299
+Degree 1 accepted rectangles 610
+Degree 2 accepted rectangles 32430
+Degree 3 accepted rectangles 21672
+Degree 4 accepted rectangles 2068
+Degree 5 accepted rectangles 448
+Degree 6 accepted rectangles 622
+Degree 7 accepted rectangles 290
+Degree 8 accepted rectangles 448
+Degree 9 accepted rectangles 307
+Degree 10 accepted rectangles 232
+Degree 11 accepted rectangles 216
+Degree 12 accepted rectangles 204
+Degree 13 accepted rectangles 158
+Corrected form total: 75004
+Passed 16 6
+
+Pair 15 7
+Original form, degrees zero and one: 90 13
+Angular tail verified. Positive coefficients: 81
+Degree 0 accepted rectangles 12852
+Degree 1 accepted rectangles 517
+Degree 2 accepted rectangles 17638
+Degree 3 accepted rectangles 13528
+Degree 4 accepted rectangles 1471
+Degree 5 accepted rectangles 376
+Degree 6 accepted rectangles 358
+Degree 7 accepted rectangles 231
+Corrected form total: 46971
+Passed 15 7
+
+Pair 15 8
+Original form, degrees zero and one: 73 13
+Angular tail verified. Positive coefficients: 81
+Degree 0 accepted rectangles 15503
+Degree 1 accepted rectangles 5939
+Degree 2 accepted rectangles 14795
+Degree 3 accepted rectangles 835
+Degree 4 accepted rectangles 437
+Degree 5 accepted rectangles 243
+Degree 6 accepted rectangles 237
+Corrected form total: 37989
+Passed 15 8
+
+Pair 15 9
+Original form, degrees zero and one: 86 13
+Angular tail verified. Positive coefficients: 81
+Degree 0 accepted rectangles 4872
+Degree 1 accepted rectangles 1392
+Degree 2 accepted rectangles 2556
+Degree 3 accepted rectangles 392
+Degree 4 accepted rectangles 209
+Degree 5 accepted rectangles 94
+Degree 6 accepted rectangles 114
+Corrected form total: 9629
+Passed 15 9
+Pair 15 10
+Original form, degrees zero and one: 51 12
+Angular tail verified. Positive coefficients: 81
+Degree 0 accepted rectangles 2649
+Degree 1 accepted rectangles 338
+Degree 2 accepted rectangles 432
+Degree 3 accepted rectangles 185
+Degree 4 accepted rectangles 177
+Degree 5 accepted rectangles 80
+Corrected form total: 3861
+Passed 15 10
