@@ -4,7 +4,7 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\hypersetup{pdftitle={The Riesz maximum principle through dimension fifteen and weighted null forms},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={The Riesz maximum principle up to order five and codimension five},pdfauthor={Zirun Nie},pdflang={en}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
@@ -42,25 +42,28 @@
 \hyphenation{OpenAI}
 \begin{document}
 \begin{center}
-{\fontsize{18bp}{22bp}\selectfont\bfseries The Riesz maximum principle through dimension fifteen\\
-and weighted null forms\par}
+{\fontsize{18bp}{22bp}\selectfont\bfseries The Riesz maximum principle up to order five\\
+and codimension five\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 31 December 2026
+\vspace{3pt}Version 2.0, 31 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We prove the Eiderman--Nazarov maximum principle at every remaining
-integer order in dimensions twelve through fifteen, and at order six
-in dimension sixteen. Together with earlier work this settles all
-integer orders through dimension fifteen. For the seventeen new pairs the density and maximum estimates
-hold with a uniform constant on a right neighborhood of the integer.
-In the open right neighborhoods we also exclude nonzero reflectionless
-measures of the corresponding growth, answering a question of Jaye
-and Nazarov in that range. We correct the low-frequency sign of a
-weighted quadratic form by triangle kernels with zero sum over the
-vertices. Their radial integral vanishes at every fixed angle, which
-removes a boundary term in the flat limit. The multiplier estimates
-use exact polynomial arithmetic and certified interval bounds.
+We prove the Eiderman--Nazarov maximum principle in every dimension
+at integer orders four and five and at integer codimensions four
+and five. Together with earlier results this gives all integer
+orders $1\le n<d$ with $\min(n,d-n)\le5$. We also settle the
+remaining integer cases in dimensions twelve through fifteen
+and order six in dimension sixteen. For each new pair,
+the density and maximum estimates hold uniformly on a right
+neighborhood of the integer. In its interior we exclude nonzero
+reflectionless measures of the corresponding growth, answering
+a question of Jaye and Nazarov in that range.
+We correct a weighted quadratic form with triangle kernels
+whose radial integrals vanish at each angle strictly between
+zero and $\pi$. A Fourier duality in a continuously varying
+dimension transfers the estimates from low orders to low
+codimensions. The proof includes certified interval bounds.
 
 \section{The maximum principle}
 
@@ -110,8 +113,31 @@ In particular the inequality for the maximum now holds for all
 integers $1\le s<d\le15$, by \cite{I,Q}. For the second problem,
 Theorem~\ref{t:reflection} below answers Question~1.2(a) of
 Jaye and Nazarov \cite{JN} for $n<s<n+\epsilon_*$ in the seventeen
-cases of Theorem~\ref{t:main}. The length of these intervals is
-qualitative.
+cases of Theorem~\ref{t:main}. The lengths of these intervals are qualitative.
+
+Version 2.0 adds two infinite families. Theorems~\ref{t:infty}
+and \ref{t:inftyreflection} treat orders four and five in all
+dimensions. Theorem~\ref{t:dual} treats the complementary orders
+$d-5$ and $d-4$ for every $d\ge16$. For example, in dimension $100$ the second family gives orders $95$ and $96$. The constants and the lengths of the right
+neighborhoods in these families may depend on the dimension.
+
+Two steps give these results. First, in Section~\ref{s:infty}
+we expand in powers of the scalar product before projecting onto
+spherical harmonics. A single pair of corrections then works
+in every dimension at order five. Second, in Section~\ref{s:duality}
+we extend the unweighted Fourier duality of
+\cite[Theorem 1.3]{SF} to weighted forms. A fixed ambient dimension
+would give a different dual order for each weight. We vary the
+dimension in the transform and restrict the resulting angular
+kernels to the dimension of the problem. This keeps the dual order
+fixed throughout the proof.
+
+There is a restriction on this approach. Theorem 1.4 of
+\cite{SF} shows that in the unweighted three-point problem,
+when $s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$,
+positivity on all signed tests and the prescribed cyclic sum
+force the original product kernel within the size class there.
+This leaves no room for the required square function bounds.
 
 The starting point for our correction is the use of null forms
 in the unweighted square function problem \cite{N}. By definition
@@ -793,9 +819,9 @@ is absolutely convergent and is $O(1/\Lambda)$.
 Disintegrate $dv\,du$ in the triangle with vertices $0,v,u$.
 Let $A,B,C$ be its angles in that order, and let $R$ be the
 diameter of its circumcircle. Then
-$(X,Y,Z)=R(\sin C,\sin B,\sin A)$. At fixed $A$ the absolute
-Jacobian of $(R,B)\mapsto (X,Y)$ is $R\sin A$.
-The radial factor $X^{n-1}Y^{n-1}\sin^{n-2}A$ thus yields
+$(X,Y,Z)=R(\sin C,\sin B,\sin A)$. Holding $A$ fixed, we find that the
+absolute Jacobian determinant of $(R,B)\mapsto (X,Y)$ equals
+$R\sin A$. Multiplication by $X^{n-1}Y^{n-1}\sin^{n-2}A$ gives
 \[
  N\,dv\,du = c_n\,F(A,B,C)\,dA\,dB\,\frac{dR}{R},\quad
  F=(\sin A\sin B\sin C)^{n-1}N\big|_{R=1}
@@ -1293,14 +1319,910 @@ This is impossible for all sufficiently small $s-n>0$.
 \end{proof}
 
 
+\section{The fourth and fifth orders in every dimension}\label{s:infty}
+
+\begin{theorem}\label{t:infty}
+For $n=4,5$ and every $d>n$ there exist $\epsilon_d>0$ and
+$C_d<\infty$ such that the estimate of Theorem~\ref{t:main}
+holds for $n\le s<n+\epsilon_d$.
+\end{theorem}
+
+It suffices to prove the assertion for $n=5$ and $d\ge16$ by
+the two reductions in Section~\ref{s:descent}. We use
+the power series in the scalar product as in \cite{N}.
+This change lets us prove positivity before choosing the ambient
+dimension. Two corrections are needed. One has a long tail
+which repairs the radial coefficient at small frequency.
+The other dominates at large frequency.
+
+\subsection{Two kernels}
+
+Let $\sigma=s+a$, $H=(1+\sigma)/2$, $P=|v|^2$, $Q=|u|^2$,
+$R=|v-u|^2$, and $C=2\widehat v\cdot\widehat u$, where a hat
+denotes a unit vector. Put
+\[
+ V=P\partial_P-Q\partial_Q+(P-Q)\partial_R,\quad
+ U=2,\quad B=49/50,\quad W=(\sigma-5)/2+1/50.
+\]
+For $i,j$ real put
+\[
+ L_{ij}=(PQ)^{-H}(P^iQ^j-P^jQ^i)R^{1-i-j},
+ \qquad J=V(L_{UB}-L_{UW}+L_{BW}).
+\]
+Writing the primitive as $R(PQR)^{-H}$ times an alternating
+determinant with exponents $U,B,W$ shows that $J$ has zero sum
+over the three vertices. Indeed the three cyclic copies of $RV$
+sum to zero, as do the three copies of $V(R)$. This is the
+alternating construction of \cite{N} with moving exponents.
+
+For the second kernel write $b=(\sigma-2)/6$, $h=3+\sigma/2-b$,
+and put
+\[
+ E_{ijk}=(1-C^2/4)^3(PQ)^3
+    \operatorname{Sym}_{P,Q}(P^{i-h} Q^{j-h} R^{k-h}),
+       \qquad i+j+k=4 .
+\]
+Here $i,j,k$ are nonnegative integers and $\operatorname{Sym}$ takes the average over both orders. With strings of three
+digits denoting the corresponding $E$, set
+\[
+\begin{aligned}
+ D={}&2(b+1)(031-130)+(013-130)\\
+     &-(2b+3)(022-220)+(2b+1)(112-121).
+\end{aligned}
+\]
+Again the cyclic sum vanishes, since $(1-C^2/4)PQ$ is the
+squared area of the parallelogram.
+We use, respectively, the two corrections
+\begin{equation}\label{eq:corr5}
+ N^{(1)}=\tfrac9{40}J+\tfrac18 D\quad (0\le a\le7/10),
+ \qquad N^{(2)}=\tfrac12D\quad (3/5\le a\le1).
+\end{equation}
+Interpolate by a smooth convex combination in the overlap,
+using the first formula also for small negative $a$.
+
+The kernels have order $-2\sigma$ in lengths. Uniformly on
+their respective ranges and a sufficiently small neighborhood
+of $s=5$, the bounds of Lemma~\ref{l:geom} hold with
+$0.6-\sigma$ replaced by $1/50-s$. Indeed, scaling $M=1$,
+the factor of area gives $D=O(l^{2b-\sigma})$. If $Q=l^2$
+the determinant in the primitive has a factor $P-R=O(l)$ and is
+$O(l^{2W+1})$, by expansion in the row for $Q$. This remains
+true after $V$, since $V(P-R)=Q$ and $VQ=-Q$. Hence
+$J=O(l^{2W+1-2H})=O(l^{1/25-5})$.
+The same estimate holds for small $P$. If $R=l^2$, the outer $R$
+and the factor $P-Q=O(l)$ give at least one more power than
+needed after $V$. Spatial derivatives cost at most the factors
+of Lemma~\ref{l:geom}: the scaled derivatives in $u,v$ acting on
+$P-R$ cost $O(l)$ for small $Q$, by $P-R=2v\cdot u-Q$.
+Logarithms from parameter derivatives are absorbed by the strict
+margin. In the window argument replace the exponents $0.28$
+and $1/4$ in the short-to-long ratio by $1/100$.
+The same replacement applies to $Y^{1/4-s_i}$ in the top window.
+The summable factor in the comparison of annuli becomes $(l/M)^{1/100-\ell_0}$, where $\ell_0<10^{-4}$.
+In the proof of Lemma~\ref{l:top} the factors
+$2^{-j/4}$ and $2^{-(j-k)/4}$ can both be replaced by the
+corresponding powers with exponent $1/200$.
+
+\subsection{Coefficients on the cylinder}
+Set $P=e^t$, $Q=e^{-t}$ and $R=2\cosh t-C$. Thus $V=\partial_t$.
+Take the Fourier transform at frequency $2T$ in $t$, expand in
+powers of $C$ and multiply the coefficient of $C^k$ by $2k!$.
+Let $x=k/2$, $y=T^2$, $z=x+iT$, $r=(a-1)/2$.
+The original form has coefficient
+\begin{equation}\label{eq:old5}
+ O=\frac{T}{\Gamma((s+1)/2+a)}
+ \operatorname{Im}\{\Gamma(z+\sigma/2)\Gamma(\overline z+r)\}.
+\end{equation}
+Indeed the eigenvalue of $C^k$ on degree $l$ vanishes unless
+$k=l+2i$ for an integer $i\ge0$, when it is
+$2\pi^{d/2}k!/(i!\Gamma(l+i+d/2))$ by the Funk--Hecke formula.
+Summing by Gauss's formula gives \eqref{eq:t}, since the excess
+of the hypergeometric denominator is $(d+1-s)/2-a>0$.
+
+Write $g(q)=\Gamma(z+q-1/2)$. The coefficient of $J$ is
+\begin{equation}\label{eq:j5}
+ 4T\operatorname{Im}\left(
+ \frac{g(U)\overline{g(B)}}{\Gamma(U+B-1)}
+ -\frac{g(U)\overline{g(W)}}{\Gamma(U+W-1)}
+ +\frac{g(B)\overline{g(W)}}{\Gamma(B+W-1)}\right).
+\end{equation}
+Here $T>0$. The formula follows as in
+\cite[Lemma 2.3]{N} by differentiating the primitive and using
+\[
+ \int_{\mathbb R}e^{\alpha t-2iTt}(2\cosh t)^{-\nu}\,dt
+   =\frac{\Gamma((\nu+\alpha)/2-iT)
+           \Gamma((\nu-\alpha)/2+iT)}{2\Gamma(\nu)} .
+\]
+The coefficient from $R^{-q}$ is $(q)_k(2\cosh t)^{-q-k}/k!$.
+For separate growing terms multiply the derivative by
+$(2\cosh t)^{-\zeta}$ first with $\zeta$ large and real.
+The sum decays exponentially, so the integral continues to zero.
+The gamma factors are regular there since $T>0$. At $\zeta=0$
+the recurrence yields the factor $2iT$ for the derivative.
+This computation also handles $q=0$ by continuity.
+The primitive tends to zero at both ends since $W>0$.
+Thus the radial row of $J$ vanishes for $0<\angle(v,u)<\pi$.
+
+For $D$ the coefficient is
+\begin{equation}\label{eq:d5}
+ \frac{2(2b+3)y}{\Gamma(2b+4)}\,|\Gamma(z+b)|^2\,F ,
+\end{equation}
+where, writing the falling factorial with an underline,
+\[
+ F=\sum_{j=0}^{\min(3,\lfloor k/2\rfloor)}
+ \frac{(-1)^j\binom3j k^{\underline{2j}}}{4^j}
+ \frac{(x-j-b)^2-4(x-j)+y}
+      {\prod_{i=1}^j((x+b-i)^2+y)} .
+\]
+Indeed before multiplication by $(1-C^2/4)^3$ each $E_{mpq}$
+contributes the real part of
+$\Gamma(z+b+m)\Gamma(\overline z+b+p)/\Gamma(2b+m+p)$.
+With $|\Gamma(z+b)|^2/\Gamma(2b+4)$ removed, the eight
+terms give $2(2b+3)y((x-b)^2-4x+y)$ by the recurrence. This
+proves \eqref{eq:d5} and the zero radial row for $D$.
+
+For $|C|\le 2\theta<2$, also with complex $C$, the same exponential
+decay in $|t|$ follows from $P-R=C-Q$ and its counterpart.
+In passing from $\theta C$ to $C$ with real $C$ one has
+$R_\theta\ge R/2$. At bounded $t$, $|P-Q|\lesssim\sqrt{R_\theta}$
+and $1-\theta^2 C^2/4\le R_\theta$. The geometric bounds thus
+give an integrable majorant. Abel convergence followed by monotone
+convergence for the positive combined coefficients below
+justifies summation.
+
+\subsection{The unbounded frequency ranges}
+We prove positivity of \eqref{eq:old5} plus the correction
+\eqref{eq:corr5}. First let $s=5$. Divide the sum by
+$y|\Gamma(z+r)|^2/\Gamma(3+a)$. The contribution of the old
+coefficient and that of $D$ together are
+\[
+ P_0+A G F,\quad
+ P_0=3(x+r)^2+6(x+r)+2-y,\qquad
+ G=\left|\frac{\Gamma(z+b)}{\Gamma(z+r)}\right|^2 ,
+\]
+where $A=2c(2b+3)\Gamma(3+a)/\Gamma(2b+4)$ and
+$c=1/8$ or $1/2$. We have $1/12\le A\le3/4$ since
+$\Gamma(3+a)/\Gamma(5+a/3)$ increases from $1/12$ to less
+than $1/6$ by the digamma bounds (or the recurrence).
+
+Suppose $x\ge10$ or $T\ge24$. Put $\rho=|z|$. Then
+\begin{equation}\label{eq:gamma5}
+ .6\rho^{2(b-r)}\le G\le1.7\rho^{2(b-r)} .
+\end{equation}
+Indeed the digamma series compared to its integral gives, for
+$\operatorname{Re}w\ge0$ and $w\ne0$,
+\[
+ |\Psi(w)-\log w|\le \int_0^\infty |w+t|^{-2}dt\le\pi/(2|w|).
+\]
+For $x\ge10$ integrate between $z+r$ and $z+b$, using
+$1-2/(3\rho)\le|z+t|/\rho\le1+2/(3\rho)$ along the segment.
+For $T\ge24$ the same integral comparison gives the bound
+$1.6/T$ also when $-1/2\le\operatorname{Re}w<0$.
+
+In this region \eqref{eq:j5} is nonnegative. Write
+$u=x+3/2$, $v=x+12/25$, $w=x+r+1/50$ for the real
+parts of the three gamma arguments. For $p>q$ put
+$\phi(p,q)=\gamma(p)-\gamma(q)$ using the branch of
+Section~\ref{s:check}. Then
+$0<\phi(v,w)\le\alpha(w)<\pi$ by recurrence.
+Also $\alpha(v)\le\phi(u,v)\le1.02\alpha(v)$ by decreasing
+$\gamma'$ on the positive axis. Thus
+$\sin\phi(u,v)\ge.99\sin\alpha(v)$.
+Since $u-w<2$, for positive $w$ we have
+$0<\phi(u,w)\le2\alpha(w)$, whence
+$\sin\phi(u,w)\le2\sin\alpha(w)\le2.24\sin\alpha(v)$.
+For $w\le0$ the last bound follows from $T\ge24$.
+On the interval $[w,v]+iT$ the real part of $\Psi$ exceeds
+$2$ by the same integral comparison. Hence
+\[
+ |\Gamma(w+iT)/\Gamma(v+iT)|\le e^{-2(v-w)}\le e^{-1.22}.
+\]
+Together with $\Gamma(1.98)/\Gamma(1+W)<1.3$
+this makes the first term larger than the second in the
+imaginary part. The third term is nonnegative.
+
+The verifier \texttt{verify5.py} checks the following inequalities for
+$1/2\le b\le2/3$:
+\begin{align*}
+ 3x^2-y+\tfrac32(x^2+y)F&>0 &&(x\ge10,\ 0\le y\le3x),\\
+ F&>0 &&(x\ge10,\ y\ge3x),\\
+ F&>y/2 &&(x\ge10,\ y\ge3x^2),\\
+ F&>y/2 &&(0\le x\le10,\ y\ge576).
+\end{align*}
+These are direct coefficient tests. In the last line extend the
+formula for $F$ to real $x$ using all four terms. For integral
+$k=2x<6$ the extra falling factorials vanish. In all four lines put
+$b=(1/2+2w/3)/(1+w)$. In the first three put $x=10+u$
+and respectively $y=3xv/(1+v),3x+v,3x^2+v$. In the last put
+$x=10u/(1+u)$ and $y=576+v$. After clearing positive
+denominators each polynomial has positive constant term and
+only nonnegative coefficients. At the finite endpoints omitted
+by the substitutions the leading coefficients give strict
+inequalities as well. The calculation uses exact rational arithmetic.
+
+Now $2(b-r)=2-2a/3$. If $F<0$, use $AG\le1.275\rho^2$ and
+the first inequality, noting $P_0\ge3x^2-y$ for $x\ge10$.
+For $F\ge0$ and $3x\le y\le3x^2$ the claim is immediate.
+At $y\ge3x^2$ or $x<10,\ T\ge24$ under the present assumptions,
+$\rho\ge20$. Thus $AGF\ge\rho^{4/3}y/40>1.3y$, which
+also suffices when $P_0\ge-y-1/4$.
+
+The proof has a margin for $s=5+\delta$ with $\delta\ge0$
+small and for slightly negative $a$. Here and below we can take
+$1/2\le b\le2/3$ for $a\le a_1<1$ by decreasing the neighborhood
+at the upper end, except that at $a<0$ the lower endpoint may
+decrease slightly. The coefficient tests persist on a slightly
+larger interval: every nonzero coefficient of each transformed
+polynomial is strictly positive, including all powers of $w$
+for each pair of occurring powers of $u,v$.
+The possibly negative term of \eqref{eq:j5} due to $1/\Gamma(B+W-1)$
+at negative $a$ is absorbed by the strict margin there. Indeed its
+ratio to the leading term is $O(|a|+\delta)$ by the same gamma
+bound and $\sin\phi(v,w)\le 2\sin\alpha(v)$.
+
+Divide now by $y|\Gamma(z+r)|^2\rho^{\delta/2}/\Gamma(3+a+\delta/2)$.
+The normalized original coefficient is $P_0+O(\delta\rho^2)$.
+To see this, in the recurrence for the three factors at $\delta=0$
+insert
+\[
+ \rho^{-\delta/2}\Gamma(z+r+3+\delta/2)/\Gamma(z+r+3).
+\]
+Its real part is $1+O(\delta)$ and its imaginary part is
+$O(\delta T/\rho)$ by integration of $\Psi$ and the series
+for $\gamma'$ (use $\gamma'(w)\le T/w^2+T/w$ for $w>0$
+when $x\ge T$). This gives the asserted error after taking
+the imaginary part and dividing by $T$.
+The exponent of $\rho$ for the new $AG$ is
+$2-2a/3-\delta/6$. If $a<0$, its upper bound may slightly
+exceed two. Where $F<0$ and $x\ge10$, we have $y\le3x$
+and $F=O(1/x)$, since the numerator after clearing the three
+denominators has total degree at most five in $(x,y)$.
+Thus the negative contribution is $o(x^2)$ uniformly there.
+In the region $3x\le y\le3x^2$ use the old term alone up to
+$y=2x^2$. On $2x^2\le y\le3x^2$ one has
+$F/\rho^2=(y/\rho^2)^3+O(1/x)$ uniformly at infinity, directly
+from the four terms. For $y\ge3x^2$ the large positive margin
+persists since the exponent stays above one. These estimates
+and compactness give positivity throughout the unbounded ranges.
+
+\subsection{Bounded frequencies and summation}
+
+It remains to treat $k=0,\ldots,19$, $0\le T\le24$.
+Normalize at $s=5$ as before. The verifier \texttt{verify5.py}
+uses exact rational subdivision endpoints and Arb at $86$ bits,
+separately for the two branches of \eqref{eq:corr5}.
+We give the enclosure rules. Set
+\[
+ q=x+r+1,\quad u=x+3/2,\quad v=x+12/25,\quad w=x+r+1/50 .
+\]
+Replace $G$ by $|z+r|^2|\Gamma(z+b)/\Gamma(q+iT)|^2$.
+In \eqref{eq:j5} replace $\Gamma(w-iT)$ by
+$\Gamma(w+1-iT)(w+iT)/(w^2+y)$.
+Use $1/\Gamma(a/2)=(a/2)/\Gamma(1+a/2)$.
+For $p,h>0$ the product
+$\Gamma(p+iT)\Gamma(h-iT)$ divided by its modulus has real
+part $\cos(TS)$ and imaginary part divided by $T$ equal to
+$S\,\mathrm{sinc}(TS)$, where $S=g(p,T)-g(h,T)$ in the
+notation of Section~\ref{s:check}. Use the same monotone corner
+bounds there. These rules remove every singularity at $T=0$,
+including $(k,a)=(1,0)$ and $(0,1)$.
+
+At the midpoint of the power interval enclose each logarithmic
+modulus ratio $|\Gamma(p+iT)/\Gamma(q+iT)|$ by its values at
+the two frequency endpoints. This works because $\gamma'$ is
+decreasing at positive arguments. Combine the two ratios and
+the two real gamma factors in each term, and enlarge the logarithm
+by $12$ times the half width of the power interval in both
+directions. Indeed the sum of the absolute slopes counted with
+multiplicity is at most three. The bound
+$|\operatorname{Re}\Psi(p+iT)|<4$ for $.48\le p\le12$,
+$0\le T\le24$ follows as in Section~\ref{s:check} using
+$\log\sqrt{p^2+576}+1/p$ for $p\ge2$ and shifting twice
+for smaller $p$.
+
+If the resulting lower bound is nonpositive, bisect the power
+interval when its width times $16\max(1,x,T_{\max})$ exceeds
+the frequency width, and the frequency interval otherwise.
+All rectangles are accepted, $65860$ for the first formula
+and $36167$ for the second. Positivity persists under small
+perturbations by continuity. For the original term use the
+recurrence in $\Gamma(\bar z+r)$ and the shifted positive
+argument $q$ to see continuity of the normalized quotient.
+
+This proves the counterpart of Proposition~\ref{p:sign}.
+To check its quantitative part, keep just the term $k=l$ in
+degree $l$ on bounded frequencies. The normalization retains
+the required factor $T^2/(a^2+4T^2)$ in degree one.
+At large $T$ keep only $k=l+2i$ for $T^2\le i\le2T^2$.
+Here $x\asymp T^2$ and $F=O(1/x)$, so the normalized
+coefficient is at least $c x^2$ by the preceding estimates.
+By Stirling's formula $|\Gamma(z+r)|\asymp\Gamma(x+r)$
+in this range. Summation thus gives the lower bound
+\[
+ \sum_{T^2\le i\le2T^2}
+ \frac{c_l T^2\Gamma(x+r)^2 x^{2+\delta/2}}
+ {i!\Gamma(l+i+d/2)}
+ \gtrsim_l T^{s+2a-d-1}.
+\]
+This gives exponent $d$ in place of $12$ in the earlier
+proposition, which suffices for all smooth tests.
+The radial row and geometric bounds established above give
+Lemmas~\ref{l:win}--\ref{l:top} as before. In particular for the
+plane one takes the correction at $\sigma=5$. Since
+$U,B,W,b$ depend only on $\sigma$, this kernel is fixed there.
+The proof of Theorem~\ref{t:main} now gives Theorem~\ref{t:infty}.
+
+
+\subsection{Reflectionless measures above the fourth and fifth orders}
+\label{s:inftyreflection}
+
+\begin{theorem}\label{t:inftyreflection}
+For $n=4,5$ and every $d>n$ there exists $\epsilon_d>0$ such that
+for $n<s<n+\epsilon_d$ every reflectionless measure for $R^s$
+with $\mu(B(x,r))\le r^s$ for all balls is zero.
+\end{theorem}
+
+The argument with unrestricted centers would leave an extra term
+here. Even for $a$ close to one, the correction in
+\eqref{eq:corr5} is active. We instead use the compactness idea
+in the last section of \cite{Z}, in the remark on a second proof.
+We keep the same measure at all three vertices and prove a uniform
+bound at each fixed power below two. The distinction between
+finiteness and uniform boundedness is important in this step.
+
+\begin{proof}
+By Section~\ref{s:descent} it suffices to take $n=5$, $d\ge16$.
+Suppose there are $s_j>5$ tending to $5$ and nonzero reflectionless
+measures $\mu_j$ of these orders. By normalization and a change of
+scale we may assume
+\[
+ \mu_j(B(x,r))\le r^{s_j},\qquad \mu_j(B(0,1))\ge1/2.
+\]
+Passing to a subsequence gives a nonzero vague limit $\mu$ of
+growth at most $r^5$, reflectionless for $R^5$ by
+\cite[Lemma 2.2]{CI}.
+
+Fix $0<\kappa<2$ and $R\ge2$. Take a smooth $0\le\chi\le1$
+equal to one on $B(0,R)$ and supported in $B(0,2R)$.
+Write $s=s_j$, $\nu=\chi\mu_j$, $\sigma=s+\kappa/2$,
+$s'=s+\kappa$ and
+\[
+ H=\int\int_0^\infty
+     \left(\frac{\nu(B(x,r))}{r^\sigma}\right)^2
+           \frac{dr}r\,d\nu(x).
+\]
+We claim that $H\le C_{d,R,\kappa}$ for all sufficiently large $j$.
+
+\emph{Finiteness at a single exponent.}
+Choose $\kappa<\kappa_1<2$. For large $j$ we have
+$s_j+\kappa_1/2<6$ and the corrected spectral estimates just
+proved hold for all powers $0\le a\le\kappa_1/2$.
+For each $0<2a\le\kappa_1$ the identity of
+\cite[Theorem 7(a,b)]{CI} applies to bounded compactly supported
+densities without a moment condition. The correction integrates
+to zero against three copies of any such density by its cyclic
+identity. Absolute convergence follows from the shortest-side
+bounds above. As in \eqref{eq:sfcorrected}, Plancherel therefore
+gives the integrated estimate of \cite[Lemma 3.2]{CI} with the
+original right side. This is the spectral input to Step 4 of
+\cite[Proposition 6.3]{CI}. The rest of its proof and
+\cite[Lemma 7.1 and Proposition 7.2]{CI}, with the induction
+stopped at $\kappa_1$, give $H<\infty$. The constants in this
+argument may depend on $j$.
+
+\emph{A comparison at fixed $\kappa$.}
+Now $\sigma=s_j+\kappa/2$ ranges over a compact subinterval of
+$(5,6)$ for large $j$. Let $S^{i,\sigma}_r$ be the tests of
+\cite[Section 6]{CI}, each with its radial moment of order
+$\sigma$ removed. Then for a fixed finite number $N$ of tests,
+\begin{equation}\label{eq:fixedcomparison}
+ H\le C\sum_{i=1}^N
+   \int\int_0^\infty |S^{i,\sigma}_r\nu(x)|^2\frac{dr}r\,d\nu(x)
+\end{equation}
+with $N,C$ independent of $j$. Indeed, apply Steps 2 and 3 of
+\cite[Proposition 6.3]{CI}. The bounds for the bad pairs use
+only the covering estimate and bounded powers of two. In the
+compactness lemma there one may use the common growth exponents
+$7$ for large radii and $5-1/4$ for small radii on the good set.
+The limiting homogeneity exponent stays in the same compact
+subinterval of $(5,6)$, so the rigidity argument still excludes
+every nonzero limit. This makes the number of tests and the
+lower bound uniform. Let the lower cutoff $\varepsilon$ tend
+to zero for each fixed $j$. The band
+$[\varepsilon,N\varepsilon]$ contributes $o(1)$ by finiteness of
+$H$, and the bad pairs cost at most $H/2$.
+
+Let $\varpi_\varepsilon$ be the radial mollifier of
+\cite[Section 4]{CI}, $\nu_\varepsilon=\varpi_\varepsilon*\nu$,
+and put
+\[
+ J_\varepsilon=\int(K_s*\nu_\varepsilon)\cdot
+                 (K_{s'}*\nu_\varepsilon)\,d\nu_\varepsilon .
+\]
+For fixed $r>0$ the test integrals in \eqref{eq:fixedcomparison}
+converge under this mollification, since the kernels are continuous
+and supported away from zero. Fatou's lemma and the integrated
+estimate above give
+\[
+ H\le C\liminf_{\varepsilon\to0}J_\varepsilon .
+\]
+Here $C$ is uniform in $j$ by the spectral bounds for the fixed
+power $\kappa/2$ and the uniform smoothness of the finite family
+of tests. By \cite[Lemma 4.1]{CI}, for each fixed $j$,
+\[
+ \begin{gathered}
+ J_\varepsilon=J_\varepsilon^0+o(1),\\
+ J_\varepsilon^0=\tfrac12\iint K_s(y-z)\cdot
+ [F_\varepsilon(y)-F_\varepsilon(z)]\,d\nu(y)\,d\nu(z),\\
+ F_\varepsilon=K_{s'}*\varpi_\varepsilon*\varpi_\varepsilon*\nu .
+ \end{gathered}
+\]
+Indeed the error is bounded by a constant depending on $j$
+times the integral defining $H$ with the additional factor
+$\min\{r/\varepsilon,(\varepsilon/r)^{(s-5)/2}\}$.
+Dominated convergence applies before we vary $j$.
+
+\emph{The field on the cut-off measure.}
+We prove the uniform estimate
+\begin{equation}\label{eq:fieldmodulus}
+ |V(y)-V(z)|\le C_R |y-z|(1+\log^+(1/|y-z|)),
+ \qquad V=K_s*\nu ,
+\end{equation}
+for $\nu\times\nu$-almost all $y,z$. Here and below the constants
+may also depend on $d,\kappa$. Applying the finiteness just proved
+with spatial cutoffs equal to one on arbitrary prescribed balls,
+and using Cauchy--Schwarz for each fixed $j$, gives
+local absolute integrability of $|y-x|^{-s}$ against
+$d\mu_j(x)d\mu_j(y)$. Thus reflectionlessness gives
+\[
+ \int [K_s(y-x)-K_s(z-x)]\,d\mu_j(x)=0
+\]
+for almost all $y,z$, as in \cite[Lemma 2.2]{Z}.
+Take a smooth $\zeta$ equal to one on $B(0,4R)$ and supported
+in $B(0,8R)$. The field $V_0=K_s*(\zeta\mu_j)$ is uniformly
+Lipschitz on a set of full $\mu_j$-measure in $B(0,2R)$.
+Indeed its differences are given by the negative of the
+complementary integral, bounded by $C|y-z|/R$ by growth.
+It is also uniformly bounded there. To see this, average it
+against $\chi\,d\mu_j$, of mass at least $1/2$. Oddness gives
+the integrand
+$\tfrac12(\chi(y)\zeta(x)-\chi(x)\zeta(y))K_s(y-x)$
+against $d\mu_j(x)d\mu_j(y)$, bounded by
+$C_R|x-y|^{1-s}$ on the bounded region of integration.
+
+Finally
+\[
+ V(y)=\chi(y)V_0(y)+
+ \int(\chi(x)-\chi(y))\zeta(x)K_s(y-x)\,d\mu_j(x).
+\]
+In the difference of the last integrals, with $q=|y-z|$,
+the part within $2q$ of either point is $O_R(q)$ by growth.
+Elsewhere the difference of the integrands is bounded by
+$C_R q|x-y|^{-s}$, whose integral is at most
+$C_R q(1+\log^+(1/q))$. This proves \eqref{eq:fieldmodulus}.
+
+Write $L_\varepsilon=K_{s'}*\varpi_\varepsilon*\varpi_\varepsilon$.
+Oddness, first of $K_s$ and then of $L_\varepsilon$, gives
+\[
+ J_\varepsilon^0=\tfrac12\iint L_\varepsilon(y-z)\cdot
+          [V(y)-V(z)]\,d\nu(y)\,d\nu(z).
+\]
+The bound $|L_\varepsilon(v)|\le C|v|^{-s'}$ is uniform since
+$s'$ stays below $d$ by a fixed amount. Hence by
+\eqref{eq:fieldmodulus}, dyadic shells and Cauchy--Schwarz,
+\[
+ \begin{aligned}
+ |J_\varepsilon^0|
+ &\le C_R\int\int_0^{16R}r^{1-\kappa/2}(1+\log^+(1/r))
+      \frac{\nu(B(y,r))}{r^\sigma}\,\frac{dr}r\,d\nu(y)\\
+ &\le C_{R,\kappa}H^{1/2}.
+ \end{aligned}
+\]
+We used $1-\kappa/2>0$ and $\nu(\mathbb R^d)\le(2R)^s$.
+This proves the claimed uniform bound.
+
+Pass to the lower limit on finite intervals of radii using open
+balls, then to all $0<r<1$. Since $\chi=1$ on $B(0,R)$ and
+$R$ is arbitrary, the limit satisfies on every ball $B$
+\[
+ \int_B\int_0^1
+    \left(\frac{\mu(B(x,r))}{r^5}\right)^2 r^{-\kappa}
+          \frac{dr}r\,d\mu(x)<\infty
+ \qquad(0<\kappa<2).
+\]
+This also gives the assertion for $\kappa\le0$ by comparison.
+It contradicts \cite[Theorem 3]{I}, completing the proof.
+\end{proof}
+
+
+\section{Weighted duality and orders of codimension four and five}
+\label{s:duality}
+
+\begin{theorem}\label{t:dual}
+For every $d\ge16$ and $n=d-5,d-4$ there are $C_d<\infty$ and
+$\epsilon_d>0$ such that the density and maximum estimates of
+Theorem~\ref{t:main} hold for $n\le s<n+\epsilon_d$. For
+$n<s<n+\epsilon_d$ every reflectionless measure of growth at
+most $r^s$ is zero.
+\end{theorem}
+
+In the unweighted case the Fourier duality of \cite[Theorem 1.3]{SF}
+interchanges the orders $s$ and $d-s$. With the weight in
+\eqref{eq:t} the second order is $d-s-2a$. For example, as $a$
+ranges from zero to one the dual of order five moves from
+$d-5$ to $d-7$. This does not give the required family at any
+one order. We compensate for the motion of the exponent by varying
+the dimension continuously, and then restrict the angular kernel
+back to dimension $d$. No further numerical certificate is needed.
+
+\subsection{Fourier transformation in a real dimension}
+
+For a real number $D>5$ use the constants and polynomials
+\[
+ \omega_D=\frac{2\pi^{D/2}}{\Gamma(D/2)},\quad
+ w_D(c)=(1-c^2)^{(D-3)/2},\quad
+ P_k^D(c)=C_k^{(D-2)/2}(c)/C_k^{(D-2)/2}(1),
+\]
+where $C_k^\lambda$ is the Gegenbauer polynomial. We use
+the rising factorial $(u)_k=u(u+1)\cdots(u+k-1)$, with
+$(u)_0=1$.
+The degree $k$ multiplier of an angular kernel $A$ is
+\[
+ \lambda_k^D(A)=\omega_{D-1}\int_{-1}^1 A(c) P_k^D(c)w_D(c)\,dc.
+\]
+For a kernel $G(v,u)$ of degree $-2p$ depending only on the
+Gram matrix of its arguments, put
+\[
+ m_k^D(G,T)=\lambda_k^D\left(
+ \int_{\mathbb R} e^{(p+2iT)t}G(\omega,e^t\omega')\,dt
+ \right),\qquad c=\omega\cdot\omega'.
+\]
+All evaluations may use two-dimensional unit vectors.
+
+We describe the regularity used below. On each dyadic piece
+choose the shortest edge as one variable of length comparable
+to $r$ and an adjacent edge as the other, of length comparable
+to $R\ge r$. The third length is comparable to $R$. Assume
+that after scaling those variables separately to unit size the
+kernel and all its derivatives are bounded by constants times
+\begin{equation}\label{eq:dualregular}
+ (rR)^{-p}(r/R)^\beta,\qquad 0<\beta<\min(p,D-p).
+\end{equation}
+For the input we assume this in dimension six. For the output
+we need it in dimension four. In particular first derivatives in
+any ambient dimension follow by taking the span of the arguments
+and the direction of differentiation. One obtains a smooth partition of this kind by decomposing
+each of the three lengths into dyadic annuli.
+We allow a bounded change in the order of comparable scales.
+
+\begin{lemma}\label{l:dual}
+There is a linear transformation $\mathcal D_D$ taking the above
+kernels to kernels of degree $-2q$, $q=D-p$, obeying
+\eqref{eq:dualregular} with $q$ in place of $p$. It preserves
+symmetry in $u,v$ and the identity of zero sum at the three vertices.
+Its multipliers satisfy
+\begin{equation}\label{eq:dualtransform}
+ m_k^D(\mathcal D_D G,T)=
+ \pi^{p-q}\left|
+ \frac{\Gamma((k+q)/2+iT)}{\Gamma((k+p)/2+iT)}
+ \right|^2m_k^D(G,T).
+\end{equation}
+The bounds are locally uniform in $D,p,\beta$. For a
+smooth family the same size bounds on the unit largest side hold
+after one parameter derivative, with an arbitrarily small loss
+in $\beta$, provided the initial bounds there also hold after
+one parameter derivative.
+\end{lemma}
+
+\begin{proof}
+Write $V=(v,u)$ in columns and $G(V)=g(V^\top V)$.
+For compactly supported smooth pieces use the transform
+\[
+ \mathcal F_D G(W)=
+ \frac{\pi^{D-2}}{\Gamma_2((D-2)/2)}
+ \int_{\mathbb R^{2\times2}}\int_{S>0}
+ e^{-2\pi i\tr(W^\top Z)}
+ g(Z^\top Z+S)(\det S)^{(D-5)/2}\,dS\,dZ .
+\]
+Here $W$ is a pair of planar vectors, $S$ varies over positive
+definite real symmetric $2$ by $2$ matrices with Lebesgue measure
+in the three entries, and
+$\Gamma_2(t)=\sqrt\pi\,\Gamma(t)\Gamma(t-1/2)$.
+At integral $D$ this is the Fourier transform with frequency
+columns in a fixed two-plane, after integration in the other
+coordinates. The normalization follows by writing the two
+remaining vectors in polar coordinates and using their angle.
+For a real dimension the same integral depends only on
+$W^\top W$. To differentiate with respect to frequencies in
+a larger fixed space of dimension $b$, use $b$ rows of $Z$,
+normalization $\pi^{D-b}/\Gamma_2((D-b)/2)$ and exponent $(D-b-3)/2$
+when $D>b+1$. These formulas agree by integrating out one
+row at a time, using $S'=S+z^\top z$ and the beta integral
+on $|z(S')^{-1/2}|<1$. Indeed the factor from that integral
+is $2\pi/(D-b-1)$, the ratio of consecutive normalizations.
+In our application $D\ge16$.
+
+Set $\mathcal D_D G(W)=\mathcal F_D G(WJ)$ where
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Changing $(Z,S)$ to $(ZA,A^\top SA)$ multiplies the weighted
+measure by $|\det A|^D$. The matrices $A$ changing the labeling
+of a triangle have determinant $\pm1$, and
+$AJ=(\det A)JA^{-\top}$. Since the transform is even under
+simultaneous negation, it commutes with each such relabeling.
+
+For clarity, the sum of the transformed pieces converges
+without choosing a distributional extension. In coordinates
+adapted to the original short and long edges, the short scale $r$
+is paired by $J$ with the second frequency column and the long
+scale $R$ with the first. Integrating by parts in the entries of
+$Z$ gives, for the corresponding output edge lengths $X,Y$,
+\[
+ C_L(rR)^q(r/R)^\beta(1+RX+rY)^{-L}
+ \qquad (L>0).
+\]
+Indeed after scaling, $S$ lies in a fixed bounded set, and its
+determinant power is integrable. Derivatives in $Z$ are ordinary
+derivatives at representatives with two extra rows for $S$.
+For spatial derivatives use four rows of $Z$, taking
+representatives with six rows for the input.
+An output derivative in the first or second column costs $R$
+or $r$, respectively. Summing first without the restriction
+$r\le R$ gives $C X^{-q-\beta}Y^{-q+\beta}$.
+If $X$ is small this gives the asserted estimate. When $X$
+is comparable to the largest edge $M$, sum using $r\le R$
+and the decay in $RM$ alone to obtain $C M^{-2q}$.
+If the short output edge is the difference of two comparable
+columns, both frequency derivatives cost at most $R$ and the
+same summation still applies. This proves the scaled derivative bounds.
+Logarithms from varying $D,p$ or the input are summable with
+the indicated loss. On compact parameter sets all estimates
+are uniform if the strict inequalities have fixed margins.
+Absolute convergence permits changes of the dyadic partition
+by common refinement, proving the covariance and homogeneity
+for the full transform.
+
+We give details of the multiplier computation to justify the use
+of nonintegral dimensions. For an invariant function $F$ write
+\[
+ \int F(V)\,d_D V=
+ \omega_D\omega_{D-1}\int_0^\infty\int_0^\infty\int_{-1}^1
+ F(V) w_D(c)\,dc\, r_1^{D-1}dr_1\,r_2^{D-1}dr_2 ,
+\]
+where $r_1=|v|$, $r_2=|u|$, and $c=\hat v\cdot\hat u$.
+Put $H_k(V)=(r_1r_2)^kP_k^D(c)$ and
+\[
+ U_z(V)=H_k(V)e^{-\pi(e^z r_1^2+e^{-z} r_2^2)}\qquad(z\in\mathbb R).
+\]
+Then
+\begin{equation}\label{eq:dualgauss}
+ \int (\mathcal D_D G)(W)U_z(W)\,d_D W
+ =\int G(V)U_z(V)\,d_D V .
+\end{equation}
+We verify this identity directly in real dimension. For a positive
+definite symmetric two by two matrix $K$ put
+$E_K(V)=\exp(-\pi\tr(KV^\top V))$ and $h=\det K$.
+Taking the ordinary Gaussian transform in the two rows of $Z$
+in our definition gives
+\[
+ \mathcal D_D E_K=h^{-D/2}E_{K/h}.
+\]
+Indeed $JK^{-1}J^\top=K/h$, and the integral in $S$ contributes
+$h^{-(D-2)/2}$. Its normalization at $K=I$ is one by the
+two-vector polar formula in dimension $D-2$.
+
+Write $A=K_{11}$, $B=K_{22}$ and $C=K_{12}$. The Gaussian moment is
+\[
+ \int H_k E_K\,d_D V
+   =(D/2)_k(-C/\pi)^k h^{-D/2-k}.
+\]
+To see this, expand $\exp(-2\pi C r_1r_2c)$. Absolute integration
+is justified by $|C|<\sqrt{AB}$. By Rodrigues' formula and the
+beta integral, $\lambda_k^D((2c)^j)$ vanishes unless $j=k+2i$,
+$i\ge0$, in which case it is
+$2\pi^{D/2}j!/(i!\Gamma(D/2+k+i))$.
+The two radial integrals now give
+\[
+ (D/2)_k(-C/\pi)^k (AB)^{-D/2-k}
+ \sum_{i\ge0}\frac{(D/2+k)_i}{i!}
+                       \left(\frac{C^2}{AB}\right)^i ,
+\]
+as claimed. Put $Z_z=\operatorname{diag}(e^z,e^{-z})$.
+Since $\det(K/h+Z_z)=\det(K+Z_z)/h$ and
+$(K/h+Z_z)_{12}=C/h$, the moment formula gives
+\eqref{eq:dualgauss} for $G=E_K$.
+
+On the closed cone of positive semidefinite matrices $M$ the
+linear span of the functions $\exp(-\pi\tr(KM))$, $K>0$, is
+dense in $C_0$ by Stone--Weierstrass. It is an algebra that
+separates points and vanishes at no common point. For
+$G(V)=E_I(V)f(V^\top V)$ both sides of \eqref{eq:dualgauss}
+are bounded linear functionals of $f$ in the uniform norm.
+Indeed $\lvert\mathcal D_D G\rvert\le\|f\|_\infty$ by the
+integral at frequency zero for $E_I$, and $U_z$ is integrable.
+This proves the identity on compact pieces. The absolute dyadic
+bounds against the Gaussian on each side then give it for $G$.
+
+Finally change variables to $L=r_1r_2$, $t=\log(r_2/r_1)$ on
+the right of \eqref{eq:dualgauss}. Integration in $L$ gives
+the convolution in $z$ of the radial angular coefficient with
+\[
+ \frac{\Gamma(\nu)}{2(2\pi\cosh z)^\nu},\qquad \nu=D-p+k,
+\]
+times $\omega_D$. At frequency $2T$ the Fourier transform of
+this scalar kernel is $|\Gamma(\nu/2+iT)|^2/(4\pi^\nu)$
+by the beta integral. The left side has $\nu=D-q+k$.
+This proves \eqref{eq:dualtransform}.
+\end{proof}
+
+\subsection{Restriction of the angular variable}
+
+\begin{lemma}\label{l:restrict}
+Let $D\ge d>3$, with both dimensions real. Suppose $A$ is smooth
+in $-1<c<1$ and for some $\nu<(d-1)/2$ satisfies
+\[
+ |A^{(j)}(c)|\le C_j(1-c^2)^{-\nu-j}\qquad(j\ge0).
+\]
+If $\lambda_l^D(A)\ge0$ for all $l$, then
+\[
+ \lambda_k^d(A)\ge c(k,d,D)\lambda_k^D(A),
+\]
+where the positive factor is continuous in the dimensions.
+\end{lemma}
+
+\begin{proof}
+The normalized Rodrigues formula reads
+\[
+ w_D P_k^D=\frac{(-1)^k}{2^k((D-1)/2)_k}
+                  \left(\frac{d}{dc}\right)^k w_{D+2k}.
+\]
+Consequently $\lambda_k^d(A)=(2\pi)^{-k}
+\omega_{d+2k-1}\int_{-1}^1 A^{(k)}w_{d+2k}$.
+Each boundary term has decay exponent at least
+$(d-1)/2-\nu$.
+Expand
+\[
+ w_{d+2k}=w_{D+2k}\sum_{j=0}^\infty
+        \frac{((D-d)/2)_j}{j!}c^{2j}.
+\]
+This series is integrable against $|A^{(k)}|$. Each term has
+nonnegative integral against $A^{(k)}$. Indeed $c^{2j}$ is a
+nonnegative linear combination of $P_l^{D+2k}(c)$ by the
+three-term recurrence, and $k$ more integrations by parts give
+$\lambda_l^{D+2k}(A^{(k)})$ as $(2\pi)^k\lambda_{l+k}^D(A)$ by Rodrigues' formula. Here one moves
+$k$ derivatives onto the polynomial times its weight, retaining
+the remaining $l$ derivatives in Rodrigues' formula.
+The term $j=0$ gives the asserted bound with
+$c(k,d,D)=\omega_{d+2k-1}/\omega_{D+2k-1}$.
+\end{proof}
+
+\subsection{The moving dimension}
+
+Write $t_k(D,s,a,T)$ for \eqref{eq:t} in dimension $D$,
+and $g(D,s,a)$ for the positive coefficient in $\mathcal C_k$
+before its quotient of four gamma functions.
+Let $s_0>1$, $p=s_0+a$, $q=D-p$, and put $s=q-a$.
+Comparison of gamma factors gives
+\begin{equation}\label{eq:olddual}
+ t_k(D,s,a,T)=
+ \frac{g(D,s,a)}{g(D,s_0,a)}
+ \left|\frac{\Gamma((k+q)/2+iT)}{\Gamma((k+p)/2+iT)}\right|^2
+ t_k(D,s_0,a,T).
+\end{equation}
+Thus for a correction $G$ at $s_0$ we should use at $s$
+\begin{equation}\label{eq:correctdual}
+ G^*=\pi^{q-p}\frac{g(D,s,a)}{g(D,s_0,a)}\,\mathcal D_D G .
+\end{equation}
+The corrected multiplier then transforms
+by the same positive factor in \eqref{eq:olddual}.
+
+\begin{proof}[Proof of Theorem~\ref{t:dual}]
+By restriction of the original measure as in
+Section~\ref{s:descent}, the assertion for $(d+1,d-4)$ gives
+the one for $(d,d-4)$. We prove it for $n=d-5$ throughout.
+Fix $0<a_1<1$. Take $0<\ell_0<\min(10^{-4},(1-a_1)/3)$
+so small that $3\ell_0$ is below the admissible perturbation in
+Section~\ref{s:infty} for the fixed $a_1$. For
+$0\le s-n\le\ell_0$ and $-\ell_0\le a\le a_1$ take
+\[
+ s_0=5+3\ell_0,\qquad D=s+s_0+2a,\qquad
+ p=s_0+a,\qquad q=s+a.
+\]
+Then $d\le D\le d+3$. Take $G$ from \eqref{eq:corr5}
+at $(s_0,a)$, including its smooth interpolation.
+The multiplier argument in Section~\ref{s:infty} applies to real
+$D$ in this compact range. Indeed the sign is obtained on the
+coefficients of scalar products, independently of $D$.
+The eigenvalue formula for their powers follows for real $D$
+by Rodrigues' formula and the beta integral. All subsequent
+uses of dimension are in gamma factors and their asymptotics.
+In particular the lower bounds for each fixed mode are uniform
+over this range of $D$ and have at worst a fixed polynomial
+loss at infinity.
+
+The input satisfies \eqref{eq:dualregular} with
+$\beta=a+1/50$ in every derivative. To see this for the
+determinant in $J$, divide all lengths by $M$ and use the two
+coordinates given by a short vector $h$ and an adjacent long
+vector $w$. The difference of the two long squared lengths is
+$2w\cdot h\pm|h|^2$ up to a sign, of order $l/M$ in every
+scaled derivative. The powers of the short length have their natural bounds in all scaled derivatives.
+For the area use $|h\wedge w|^6$, a polynomial of degree six
+in each vector, bounded with its scaled derivatives by
+$C(l/M)^6$. The estimates immediately following \eqref{eq:corr5}
+therefore apply to every such derivative. The strict margins
+absorb the logarithms from the parameter. Lemma~\ref{l:dual}
+gives for $G^*$ the required bound with gain at least $1/100$
+over $l^{-s}$ when $M=1$, also for the parameter derivative.
+The zero radial row transfers as well. Indeed at $T=0$ all the
+multipliers of $G$ vanish, so the same is true for $G^*$ by
+\eqref{eq:dualtransform}. Its row is integrable in angle and
+continuous for $-1<c<1$. Polynomial density gives zero there.
+
+It remains to restrict the sum of the angular kernels from $D$
+to $d$. For $T>0$ the angular kernel for $t_k(D,s,a,T)$ is the
+dimension-independent series with coefficients \eqref{eq:old5}
+at $(s,a)$, namely $\sum_{j\ge0}O_j(2c)^j/(2j!)$.
+The same series gives $t_k(d,s,a,T)$ by Gauss summation.
+At fixed $T$ its coefficient of $c^j$ is
+$O_T((1+j)^{(s+2a)/2-2})$ by Stirling's formula.
+Its derivatives thus satisfy Lemma~\ref{l:restrict} with
+$\nu=(s+2a)/2-1$. For the row of $G^*$ one can take
+$\nu=(s-1)/2$. Indeed near $t=0,c=1$ its integrand is bounded
+by $C(t^2+1-c)^{-s/2}$, and differentiation in $c$ costs at
+most $C/(1-c)$ per derivative, by writing $c=\cos\theta$
+and using the scaled spatial derivative bounds. Elsewhere
+the stated endpoint bounds follow by smoothness and
+the exponential decay in $|t|$. Both exponents are strictly
+below $(d-1)/2$. Consequently Lemma~\ref{l:restrict} applies
+to the sum. Its multipliers in dimension $d$ are bounded below
+by a positive multiple of the corresponding multipliers in $D$.
+Together with \eqref{eq:olddual} this preserves the bounds at
+low frequencies, including the pole in degree one. At infinity
+the lower bound of Section~\ref{s:infty} has power $s_0+2a-D-1$.
+The quotient in \eqref{eq:olddual} adds $q-p$ to the power by
+Stirling's formula. The sum is $-s_0-1=-6-3\ell_0$, which
+suffices for the tests used in Section~\ref{s:glue}.
+
+We have thus constructed a smooth family at fixed $s$ for all
+powers in the stated interval. In the window argument of
+Section~\ref{s:glue} freeze both the power and the dimension
+at the longest edge. The derivative estimates just proved
+justify this with the same errors, using $1/200$ for the gain
+in the ratio of lengths and $1/400$ for each of the two
+summable exponents at the top. At the top take $b=s-n$ and $a=-b$. Thus $D=d+3\ell_0-b$,
+$p=s_0-b$ and $q=n$. As $b$ tends to zero the correction tends
+to a fixed kernel of degree $-2n$ with the same cyclic identity
+and zero radial row. These are precisely the cancellations
+required at the limiting plane. The density and maximum estimates follow
+as in Section~\ref{s:infty}.
+
+For the reflectionless assertion repeat
+Section~\ref{s:inftyreflection} with $5$ replaced by $n$ and
+$6$ by $n+1$. For fixed $0<\kappa<\kappa_1<2$ use
+$a_1=\kappa_1/2$. The estimates just proved hold for all
+sufficiently large indices in that argument. The common large
+and small growth exponents in the compactness step can be
+taken to be $n+2$ and $n-1/4$, respectively. The error exponent
+of the mollification in \cite[Lemma 4.1]{CI} becomes $(s-n)/2$.
+All three factors of the measure are still the same in the
+corrected integral, and $s+\kappa<d$ stays a fixed distance
+from $d$. The proof gives the uniform fixed-power bounds and
+the same contradiction with \cite[Theorem 3]{I} at order $n$.
+\end{proof}
+
+
+
 \section*{Acknowledgment}
-I asked for a search for open problems that had attracted sustained
-attention and for the strongest earlier results on each problem
-to be checked before pursuing it. This led to the first open
-integer case identified in the problem list \cite{Q}.
-Astra, an AI assistant from OpenAI, selected this case, developed
-the weighted correction and the proof, carried out the computations
-and independent checks, and wrote the manuscript.
+I asked for a search for open problems that had attracted
+sustained attention and for a check of the strongest earlier
+results before work on each problem began. I also asked that
+promising methods be pursued beyond individual cases. These
+choices led first to the missing pair $(12,6)$ in \cite{Q}
+and then to the two families in this revision.
+Astra, an AI assistant from OpenAI, selected the problem,
+developed the weighted kernels and the duality argument,
+carried out the computations and independent checks, and
+wrote the manuscript.
 
 \begin{thebibliography}{99}
 \fontsize{11bp}{16bp}\selectfont
@@ -1345,6 +2267,10 @@ P. Ivanisvili (curator),
 all $s\le13$ in every dimension, and all $s$ in dimensions $d\le50$},
 22 December 2026. See the definition of positivity and the
 construction of null forms.
+\bibitem{SF}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/a7b4b231b377a2ed7438bb72c4836aa875566f9f/paper/square-function-riesz-all-odd-kernels/main.tex}{Square functions, Riesz transforms and all odd kernels of dimension greater than one},
+December 2026. See Theorems 1.3 and 1.4.
 \bibitem{S}
 E. M. Stein, \emph{Singular Integrals and Differentiability Properties
 of Functions}, Princeton Mathematical Series \textbf{30},

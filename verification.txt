@@ -1,5 +1,5 @@
-The Riesz maximum principle through dimension fifteen and weighted null forms
-Verification of Lemmas 3.1 and 3.2, version 1.0, 31 December 2026
+The Riesz maximum principle up to order five and codimension five
+Verification of Lemmas 3.1 and 3.2, version 2.0, 31 December 2026
 
 Python 3.12.14, python-flint 0.9.0, exact rational polynomials and 95-bit Arb enclosures.
 The interval bounds form part of the proof. The analytic reductions, high-frequency
@@ -17,7 +17,7 @@ The five cases required 432 rectangles for the original comparisons and
 173454 rectangles for the corrected forms. All four processes exited normally.
 
 SHA-256 hashes of the checked files
-paper.tex 30839f8d285e9f3ed445109244672690a2bd02ed1534375ed2776541da97a986
+paper.tex 261ad0f1f8c2f9835c38c7100e799ae68475b4fa785e1bb51f1cf7b7d1c7c85c
 verify.py 20fa590d1c1bbdf473a048ba50a27388502384fd92c50dcd42a044f4d0ae0757
 polynomials.py 0b03eafe3fab36bb0bb48221fa46fa2ed7793359bec8015d03c1f7ef5ae761c5
 
@@ -93,3 +93,55 @@ Degree 4 accepted rectangles 177
 Degree 5 accepted rectangles 80
 Corrected form total: 3861
 Passed 15 10
+
+Section 6, exact rational polynomial coefficients and 86-bit Arb enclosures
+python -B verify5.py
+SHA-256 ecdea9271c396e2a579e257cc33a78b5ab2fc097ef25459aa43e874356d810dd
+Columns are degree, branch (0 or 1), accepted rectangles.
+low 486 missing []
+middle 171 missing []
+high 225 missing []
+high at small x 405 missing []
+0 0 8727
+0 1 633
+1 0 14615
+1 1 503
+2 0 4126
+2 1 697
+3 0 3293
+3 1 849
+4 0 2485
+4 1 675
+5 0 2427
+5 1 720
+6 0 2420
+6 1 837
+7 0 2184
+7 1 904
+8 0 1934
+8 1 1109
+9 0 1874
+9 1 1137
+10 0 1789
+10 1 1301
+11 0 1749
+11 1 1320
+12 0 1751
+12 1 1521
+13 0 1819
+13 1 1727
+14 0 2000
+14 1 1860
+15 0 2014
+15 1 2257
+16 0 2170
+16 1 3593
+17 0 2300
+17 1 4189
+18 0 2995
+18 1 4805
+19 0 3188
+19 1 5530
+totals 65860 36167
+
+Section 7 uses analytic estimates and the bounds of Section 6. It has no additional numerical certificate.
